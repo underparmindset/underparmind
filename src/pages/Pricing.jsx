@@ -3,7 +3,8 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Check, Loader2, Shield, AlertCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/lib/AuthContext";
 import Logo from "@/components/Logo";
 
 const PLANS = [
@@ -60,10 +61,18 @@ export default function Pricing() {
   const [error, setError] = useState("");
   const [promoCode, setPromoCode] = useState("");
   const inIframe = window.self !== window.top;
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const checkoutPending = new URLSearchParams(window.location.search).get("checkout") === "pending";
 
   const handleCheckout = async (plan) => {
     if (inIframe) {
       setError("Checkout only works from the published app. Please open the app in a new tab to subscribe.");
+      return;
+    }
+    // Subscriptions are tied to an account: sign in (or create one) first.
+    if (!isAuthenticated) {
+      navigate("/register");
       return;
     }
     setError("");
@@ -71,12 +80,11 @@ export default function Pricing() {
     try {
       const response = await base44.functions.invoke("createCheckoutSession", {
         priceId: plan.priceId,
-        tier: plan.id,
         ...(promoCode.trim() ? { promoCode: promoCode.trim() } : {}),
       });
       window.location.href = response.data.url;
     } catch (err) {
-      setError(err.message || "Failed to start checkout. Please try again.");
+      setError(err.response?.data?.error || "Failed to start checkout. Please try again.");
       setLoadingTier(null);
     }
   };
@@ -89,6 +97,15 @@ export default function Pricing() {
           <h1 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground">Choose Your Plan</h1>
           <p className="text-primary-foreground/70 mt-2">Train your mind like you train your swing.</p>
         </div>
+
+        {checkoutPending && (
+          <div className="mb-6 p-4 rounded-xl bg-accent/20 border border-accent/40 flex items-start gap-3 max-w-2xl mx-auto">
+            <AlertCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+            <p className="text-sm text-primary-foreground/90">
+              We're still confirming your payment. Refresh in a minute — if your plan doesn't show as active, contact support.
+            </p>
+          </div>
+        )}
 
         {inIframe && (
           <div className="mb-6 p-4 rounded-xl bg-accent/20 border border-accent/40 flex items-start gap-3 max-w-2xl mx-auto">
