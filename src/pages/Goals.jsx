@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Check, X, Plus, Trophy, Target, Eye } from "lucide-react";
+import { X, Plus, Trophy, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { getNewlyEarnedGoalBadges } from "@/lib/badgeCalculations";
