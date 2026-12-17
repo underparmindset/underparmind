@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
-import { serverError } from '../../shared/security.ts';
+import { normalizePhone, serverError } from '../../shared/security.ts';
 
 // Saves the onboarding profile. user_type is locked against client edits, so
 // it is set here — once, during first setup — and can't be changed afterwards
@@ -22,7 +22,11 @@ Deno.serve(async (req) => {
     const firstName = String(body.first_name || '').trim().slice(0, 60);
     if (!firstName) return Response.json({ error: 'First name is required.' }, { status: 400 });
 
-    const phone = String(body.phone || '').trim().slice(0, 30) || null;
+    const rawPhone = String(body.phone || '').trim();
+    const phone = rawPhone ? normalizePhone(rawPhone) : null;
+    if (rawPhone && !phone) {
+      return Response.json({ error: 'Enter a valid mobile number, for example (555) 123-4567 or +44 7700 900123.' }, { status: 400 });
+    }
     const dob = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date_of_birth || '')) ? body.date_of_birth : null;
     const smsOptIn = body.sms_opt_in === true && Boolean(phone);
 
