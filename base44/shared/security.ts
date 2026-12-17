@@ -47,3 +47,25 @@ export function maskPhone(phone: unknown): string {
   const s = String(phone || '');
   return s.length > 2 ? `***${s.slice(-2)}` : '***';
 }
+
+// Normalize a phone number to E.164 (+15551234567). US/Canada 10-digit numbers
+// get +1. Returns null when the input can't be a valid mobile number.
+export function normalizePhone(raw: unknown): string | null {
+  const s = String(raw ?? '').trim();
+  if (!s) return null;
+  const hasPlus = s.startsWith('+');
+  const digits = s.replace(/\D/g, '');
+  if (!hasPlus) {
+    if (digits.length === 10) return `+1${digits}`;
+    if (digits.length === 11 && digits.startsWith('1')) return `+${digits}`;
+    return null;
+  }
+  return digits.length >= 8 && digits.length <= 15 && !digits.startsWith('0') ? `+${digits}` : null;
+}
+
+// Whether we may text this user: they opted in AND confirmed, by code, the
+// number currently on their profile. Returns the number to text, or null.
+export function textableNumber(user: any): string | null {
+  if (!user || user.sms_opt_in !== true || !user.phone_verified_number) return null;
+  return normalizePhone(user.phone) === user.phone_verified_number ? user.phone_verified_number : null;
+}
