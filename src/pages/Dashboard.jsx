@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate, Navigate } from "react-router-dom";
-import { Activity, Flag, Target, PenLine, TrendingDown, TrendingUp, Lock } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Activity, Flag, Target, PenLine, Lock } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from "recharts";
 import StatCard from "@/components/dashboard/StatCard";
 import MPSRing from "@/components/dashboard/MPSRing";
@@ -50,7 +50,7 @@ export default function Dashboard() {
   });
   const { data: moduleProgress = [] } = useQuery({
     queryKey: ["moduleProgress"],
-    queryFn: () => base44.entities.ModuleProgress.list(),
+    queryFn: () => base44.entities.ModuleProgress.list("-created_date", 1000),
   });
 
   const today = format(new Date(), "yyyy-MM-dd");
