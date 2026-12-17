@@ -10,6 +10,7 @@ import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import AppleIcon from "@/components/AppleIcon";
 import { toast } from "@/components/ui/use-toast";
+import { markLoginPending } from "@/lib/loginIntent";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -87,10 +88,12 @@ export default function Register() {
   };
 
   const handleGoogle = () => {
+    markLoginPending();
     base44.auth.loginWithProvider("google", "/setup");
   };
 
   const handleApple = () => {
+    markLoginPending();
     base44.auth.loginWithProvider("apple", "/setup");
   };
 
