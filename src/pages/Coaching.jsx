@@ -49,13 +49,11 @@ export default function Coaching() {
     try {
       const response = await base44.functions.invoke("createCheckoutSession", {
         priceId: COACHING_PRICE_ID,
-        tier: session.name,
-        mode: "payment",
         ...(promoCode.trim() ? { promoCode: promoCode.trim() } : {}),
       });
       window.location.href = response.data.url;
     } catch (err) {
-      setError(err.message || "Failed to start checkout. Please try again.");
+      setError(err.response?.data?.error || "Failed to start checkout. Please try again.");
       setLoadingSession(null);
     }
   };
