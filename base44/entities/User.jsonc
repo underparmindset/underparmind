@@ -12,7 +12,14 @@
         "parent",
         "coach"
       ],
-      "default": "player"
+      "default": "player",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "phone": {
       "type": "string"
@@ -37,7 +44,14 @@
         "type": "string"
       },
       "default": [],
-      "description": "Player user IDs that this coach/parent is linked to"
+      "description": "Player user IDs that this coach/parent is linked to",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "stripe_customer_id": {
       "type": "string",
@@ -71,6 +85,44 @@
     "subscription_tier": {
       "type": "string",
       "description": "Current subscription plan tier (monthly, quarterly, annual)",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "sms_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "description": "User has explicitly agreed to receive SMS reminders and alerts"
+    },
+    "sms_consent_at": {
+      "type": "string",
+      "description": "When SMS consent was last given (set server-side)",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "journal_prompt_date": {
+      "type": "string",
+      "description": "Day of the last AI journal prompt (rate limit)",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "journal_prompt_count": {
+      "type": "number",
+      "description": "AI journal prompts generated on journal_prompt_date",
       "rls": {
         "update": {
           "user_condition": {
