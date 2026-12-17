@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -11,29 +12,35 @@ import Layout from '@/components/Layout';
 import CoachLayout from '@/components/CoachLayout';
 import Dashboard from '@/pages/Dashboard';
 import Setup from '@/pages/Setup';
-import DailyFocus from '@/pages/DailyFocus';
-import Goals from '@/pages/Goals';
-import LogRound from '@/pages/LogRound';
-import Rounds from '@/pages/Rounds';
-import RoundDetail from '@/pages/RoundDetail';
-import MentalGym from '@/pages/MentalGym';
-import Journal from '@/pages/Journal';
-import Coaching from '@/pages/Coaching';
-import Booking from '@/pages/Booking';
-import InviteCoachParent from '@/pages/InviteCoachParent';
-import Roster from '@/pages/parent-coach/Roster';
-import PlayerDashboard from '@/pages/parent-coach/PlayerDashboard';
-import GymEditor from '@/pages/admin/GymEditor';
+const DailyFocus = lazy(() => import('@/pages/DailyFocus'));
+const Goals = lazy(() => import('@/pages/Goals'));
+const LogRound = lazy(() => import('@/pages/LogRound'));
+const Rounds = lazy(() => import('@/pages/Rounds'));
+const RoundDetail = lazy(() => import('@/pages/RoundDetail'));
+const MentalGym = lazy(() => import('@/pages/MentalGym'));
+const Journal = lazy(() => import('@/pages/Journal'));
+const Coaching = lazy(() => import('@/pages/Coaching'));
+const Booking = lazy(() => import('@/pages/Booking'));
+const InviteCoachParent = lazy(() => import('@/pages/InviteCoachParent'));
+const Roster = lazy(() => import('@/pages/parent-coach/Roster'));
+const PlayerDashboard = lazy(() => import('@/pages/parent-coach/PlayerDashboard'));
+const GymEditor = lazy(() => import('@/pages/admin/GymEditor'));
 import Pricing from '@/pages/Pricing';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
-import Support from '@/pages/Support';
-import AccountSettings from '@/pages/AccountSettings';
-import Billing from '@/pages/Billing';
-import PrivacyPolicy from '@/pages/PrivacyPolicy';
-import TermsOfService from '@/pages/TermsOfService';
+const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
+const Support = lazy(() => import('@/pages/Support'));
+const AccountSettings = lazy(() => import('@/pages/AccountSettings'));
+const Billing = lazy(() => import('@/pages/Billing'));
+const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
+
+const RouteFallback = () => (
+  <div className="fixed inset-0 flex items-center justify-center">
+    <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+  </div>
+);
 
 const AUTH_ROUTES = ['/login', '/register', '/forgot-password', '/reset-password'];
 
@@ -64,6 +71,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
+    <Suspense fallback={<RouteFallback />}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -79,8 +87,8 @@ const AuthenticatedApp = () => {
         <Route path="/settings" element={<AccountSettings />} />
         <Route path="/billing" element={<Billing />} />
       </Route>
-      {/* Player routes */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      {/* Paid player features — active or trialing subscription required */}
+      <Route element={<ProtectedRoute access="subscriber" unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/focus" element={<DailyFocus />} />
@@ -90,26 +98,32 @@ const AuthenticatedApp = () => {
           <Route path="/round/:roundId" element={<RoundDetail />} />
           <Route path="/mental-gym" element={<MentalGym />} />
           <Route path="/journal" element={<Journal />} />
-          <Route path="/coaching" element={<Coaching />} />
-          <Route path="/booking" element={<Booking />} />
           <Route path="/invite" element={<InviteCoachParent />} />
         </Route>
       </Route>
+      {/* Coaching sessions are a separate one-time purchase */}
+      <Route element={<ProtectedRoute access="member" unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route element={<Layout />}>
+          <Route path="/coaching" element={<Coaching />} />
+          <Route path="/booking" element={<Booking />} />
+        </Route>
+      </Route>
       {/* Coach / Parent routes */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      <Route element={<ProtectedRoute access="coachParent" unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<CoachLayout />}>
           <Route path="/roster" element={<Roster />} />
           <Route path="/player/:playerId" element={<PlayerDashboard />} />
         </Route>
       </Route>
       {/* Admin-only routes */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+      <Route element={<ProtectedRoute access="admin" unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route element={<Layout />}>
           <Route path="/gym-editor" element={<GymEditor />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
+    </Suspense>
   );
 };
 
