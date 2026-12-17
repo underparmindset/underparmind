@@ -171,7 +171,35 @@
         "role": "admin"
       }
     },
-    "read": {},
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "data.subscription_status": "active"
+          }
+        },
+        {
+          "user_condition": {
+            "data.subscription_status": "trialing"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "data.user_type": "coach"
+          }
+        },
+        {
+          "user_condition": {
+            "data.user_type": "parent"
+          }
+        }
+      ]
+    },
     "update": {
       "user_condition": {
         "role": "admin"
