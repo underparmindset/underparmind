@@ -5,7 +5,7 @@ import { format, parseISO } from "date-fns";
 
 export default function PlayerMentalGym({ playerId, progress }) {
   const { data: allModules = [] } = useQuery({
-    queryKey: ["gymModules"],
+    queryKey: ["gymModules", "byCreated"],
     queryFn: () => base44.entities.GymModule.list("-created_date", 200),
   });
 
