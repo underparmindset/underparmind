@@ -8,6 +8,7 @@ import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import AppleIcon from "@/components/AppleIcon";
+import { markLoginPending } from "@/lib/loginIntent";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -30,10 +31,12 @@ export default function Login() {
   };
 
   const handleGoogle = () => {
+    markLoginPending();
     base44.auth.loginWithProvider("google", "/");
   };
 
   const handleApple = () => {
+    markLoginPending();
     base44.auth.loginWithProvider("apple", "/");
   };
 
