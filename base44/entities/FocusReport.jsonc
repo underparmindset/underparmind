@@ -50,12 +50,53 @@
     "report_date"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "data.subscription_status": "active"
+          }
+        },
+        {
+          "user_condition": {
+            "data.subscription_status": "trialing"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "read": {
       "created_by_id": "{{user.id}}"
     },
     "update": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.subscription_status": "active"
+              }
+            },
+            {
+              "user_condition": {
+                "data.subscription_status": "trialing"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "delete": {
       "created_by_id": "{{user.id}}"
