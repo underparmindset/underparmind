@@ -1,21 +1,40 @@
 # Security Policy
 
-## Supported Versions
+Under Par Mindset (app.underparmindset.com) takes the security of its players'
+data seriously. Many of our users are junior golfers, so we treat reports about
+personal data with particular urgency.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Reporting a vulnerability
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Please report security problems privately to our security partner, Kode Agency:
 
-## Reporting a Vulnerability
+- **https://kodeagency.us/contact** (mention "Under Par Mindset security" in your message)
 
-Use this section to tell people how to report a vulnerability.
+Please include:
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+- a description of the problem and where it occurs (page, feature or API call)
+- steps to reproduce it
+- the impact you believe it has
+
+Please **do not** open a public issue, post about it publicly, or access, change
+or delete other users' data while testing. Use only accounts you own.
+
+## What to expect
+
+- We acknowledge reports within **3 business days**.
+- We send an initial assessment within **10 business days**.
+- We keep you updated until the issue is resolved and let you know when a fix is live.
+- With your permission, we credit you once the fix is released.
+
+## Scope
+
+In scope: the Under Par Mindset web app at app.underparmindset.com and
+master-mental-golf.base44.app, and its backend functions.
+
+Out of scope: third-party services we rely on (Base44, Stripe, Twilio, Google),
+which should be reported to those providers; denial-of-service testing; social
+engineering; and findings that require a compromised device.
+
+## Supported versions
+
+Only the currently published version of the app receives security fixes.
