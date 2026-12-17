@@ -1,4 +1,6 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
+import { getCoachTimezone } from '../../shared/calendar.ts';
+import { serverError } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -17,17 +19,7 @@ Deno.serve(async (req) => {
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlecalendar');
     const authHeader = { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
 
-    // Get coach's timezone
-    let coachTimezone = 'America/Los_Angeles';
-    try {
-      const calRes = await fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList/primary', { headers: authHeader });
-      if (calRes.ok) {
-        const calData = await calRes.json();
-        coachTimezone = calData.timeZone || coachTimezone;
-      }
-    } catch (e) {
-      console.error('Timezone fetch error:', e);
-    }
+    const coachTimezone = await getCoachTimezone(authHeader);
 
     // Date range: next 14 days starting tomorrow
     const now = new Date();
@@ -108,8 +100,7 @@ Deno.serve(async (req) => {
 
     return Response.json({ timezone: coachTimezone, dates });
   } catch (error) {
-    console.error('Availability error:', error);
-    return Response.json({ error: error.message }, { status: 500 });
+    return serverError('getCalendarAvailability', error);
   }
 });
 
