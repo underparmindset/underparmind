@@ -96,7 +96,14 @@
     "sms_opt_in": {
       "type": "boolean",
       "default": false,
-      "description": "User has explicitly agreed to receive SMS reminders and alerts"
+      "description": "User has explicitly agreed to receive SMS reminders and alerts (set server-side)",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "sms_consent_at": {
       "type": "string",
@@ -123,6 +130,83 @@
     "journal_prompt_count": {
       "type": "number",
       "description": "AI journal prompts generated on journal_prompt_date",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_verified_number": {
+      "type": "string",
+      "description": "E.164 number the user confirmed by code; texts go only here",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_hash": {
+      "type": "string",
+      "description": "Hash of the pending verification code",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_expires": {
+      "type": "string",
+      "description": "When the pending verification code expires",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_attempts": {
+      "type": "number",
+      "description": "Wrong guesses for the pending code",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_sent_at": {
+      "type": "string",
+      "description": "When the last verification code was sent",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_day": {
+      "type": "string",
+      "description": "Day of phone_code_day_count",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "phone_code_day_count": {
+      "type": "number",
+      "description": "Verification codes sent on phone_code_day",
       "rls": {
         "update": {
           "user_condition": {
