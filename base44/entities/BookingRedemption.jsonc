@@ -40,6 +40,10 @@
     "booking_email": {
       "type": "string",
       "description": "Email the session was booked for"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "App user who started the checkout"
     }
   },
   "required": [
