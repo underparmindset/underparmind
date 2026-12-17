@@ -1,5 +1,6 @@
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
+import { markLoginPending } from '@/lib/loginIntent';
 
 // The app's own MFA: sign-in challenge, enrollment and factor management, against the app's
 // /api/apps/<id>/auth/mfa routes. Credentials stay in memory, never in the URL or storage.
@@ -108,12 +109,14 @@ export async function signInWithProvider(provider, returnTo, { manage = false } 
   const info = await loadSignInOptions();
   // Enterprise SSO sign-in is exempt from Base44 MFA; only managing factors asks for it.
   if (!manage && (info.auth_config?.mfa_policy !== 'required' || provider === 'sso')) {
+    markLoginPending();
     return base44.auth.loginWithProvider(provider, returnTo);
   }
   if (isInAppBrowser()) {
     // In-app browsers hand sign-in to the system browser through the platform's MFA page.
     const url = new URL('/auth/mfa', window.location.origin);
     url.search = new URLSearchParams({ app_id: appParams.appId, oauth_start: provider, from_url: returnTo, ...(manage ? { security: '1' } : {}) });
+    markLoginPending();
     window.location.assign(url.href);
     return;
   }
@@ -132,6 +135,7 @@ export async function signInWithProvider(provider, returnTo, { manage = false } 
     app_mfa_code_challenge: challenge,
     app_mfa_return: '/mfa',
   });
+  markLoginPending();
   window.location.assign(url.href);
 }
 
