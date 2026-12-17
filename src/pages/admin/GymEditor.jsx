@@ -4,10 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Plus, Star, X, Check, Link2, Video, Share2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, safeUrl } from "@/lib/utils";
 import VideoInput from "@/components/gym/VideoInput";
 import RichTextEditor from "@/components/gym/RichTextEditor";
 import QuestionEditor from "@/components/gym/QuestionEditor";
@@ -137,6 +136,11 @@ export default function GymEditor() {
   const handleSave = async () => {
     if (!form.title || !form.summary || !form.content) {
       toast.error("Title, summary, and content are required.");
+      return;
+    }
+    const links = [form.video_url, form.article_url, ...(form.social_links || []).map((l) => l.url)].filter(Boolean);
+    if (links.some((u) => !safeUrl(u) || !/^https?:\/\//i.test(u.trim()))) {
+      toast.error("Links must start with https:// (or http://).");
       return;
     }
     setSaving(true);
