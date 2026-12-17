@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { ArrowRight, User, Users, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/Logo";
 import SmsConsent from "@/components/SmsConsent";
+import PhoneVerify from "@/components/PhoneVerify";
 import { useAuth } from "@/lib/AuthContext";
 
 const GOALS = [
@@ -36,11 +37,8 @@ export default function Setup() {
   const { checkUserAuth } = useAuth();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [currentUser, setCurrentUser] = useState(null);
-
-  useEffect(() => {
-    base44.auth.me().then(setCurrentUser).catch(() => {});
-  }, []);
+  // After saving with text messages on, ask the user to confirm their number before moving on.
+  const [verifyStep, setVerifyStep] = useState(null); // { user, next }
 
   const handleSubmit = async () => {
     if (!firstName.trim()) return;
@@ -64,19 +62,44 @@ export default function Setup() {
       if (savedRole === "coach" || savedRole === "parent") {
         try {
           await base44.functions.invoke("acceptPendingConnections", {});
-        } catch (e) {
+        } catch {
           // Non-critical — can retry later
         }
       }
 
       await checkUserAuth();
-      navigate(savedRole === "player" ? "/pricing" : "/roster");
+      const next = savedRole === "player" ? "/pricing" : "/roster";
+      if (smsOptIn) {
+        const fresh = await base44.auth.me().catch(() => null);
+        if (fresh?.sms_opt_in) {
+          setVerifyStep({ user: fresh, next });
+          return;
+        }
+      }
+      navigate(next);
     } catch (err) {
       setError(err.response?.data?.error || "Failed to save profile. Please try again.");
     } finally {
       setSaving(false);
     }
   };
+
+  if (verifyStep) {
+    return (
+      <div className="min-h-screen bg-primary flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-card rounded-2xl p-6 space-y-4 shadow-xl">
+          <h1 className="text-xl font-display font-bold">Confirm your number</h1>
+          <p className="text-sm text-muted-foreground">
+            You asked for text messages. Confirm the number you entered so we know it's yours.
+          </p>
+          <PhoneVerify user={verifyStep.user} onVerified={() => navigate(verifyStep.next)} />
+          <Button variant="ghost" className="w-full" onClick={() => navigate(verifyStep.next)}>
+            Skip for now (you can confirm it later in Settings)
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-primary flex items-center justify-center p-4">
