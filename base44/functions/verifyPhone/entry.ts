@@ -10,8 +10,14 @@ const RESEND_AFTER_MS = 60 * 1000;
 const MAX_SENDS_PER_DAY = 5;
 const MAX_ATTEMPTS = 5;
 
-async function sha256(text: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+// Users can read their own User record, so the stored value must not be
+// brute-forceable offline (a 6-digit code has only a million values): it is an
+// HMAC keyed with a server-only secret, never a plain hash.
+async function codeMac(text: string): Promise<string> {
+  const secret = Deno.env.get('PHONE_CODE_SECRET') || Deno.env.get('TWILIO_AUTH_TOKEN');
+  if (!secret) throw new Error('No secret available for phone verification codes');
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const buf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
@@ -66,7 +72,7 @@ Deno.serve(async (req) => {
       const code = sixDigitCode();
       // Record the attempt before sending, so a failed send still counts toward the limits.
       await svc.User.update(user.id, {
-        phone_code_hash: await sha256(`${user.id}:${phone}:${code}`),
+        phone_code_hash: await codeMac(`${user.id}:${phone}:${code}`),
         phone_code_expires: new Date(now + CODE_TTL_MS).toISOString(),
         phone_code_attempts: 0,
         phone_code_sent_at: new Date(now).toISOString(),
@@ -110,7 +116,7 @@ Deno.serve(async (req) => {
       if (attempts >= MAX_ATTEMPTS) {
         return Response.json({ error: 'Too many tries. Request a new code.' }, { status: 429 });
       }
-      const ok = code.length === 6 && sameHash(await sha256(`${user.id}:${phone}:${code}`), user.phone_code_hash);
+      const ok = code.length === 6 && sameHash(await codeMac(`${user.id}:${phone}:${code}`), user.phone_code_hash);
       if (!ok) {
         await svc.User.update(user.id, { phone_code_attempts: attempts + 1 });
         return Response.json({ error: "That code isn't right. Check it and try again." }, { status: 400 });
