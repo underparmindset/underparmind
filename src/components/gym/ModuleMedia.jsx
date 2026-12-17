@@ -1,4 +1,5 @@
 import { ExternalLink, Instagram, Youtube, Twitter } from "lucide-react";
+import { safeUrl } from "@/lib/utils";
 
 const PLATFORM_ICONS = {
   instagram: Instagram,
@@ -34,11 +35,20 @@ function isDirectVideo(url) {
   return url && /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url);
 }
 
-export default function ModuleMedia({ mod }) {
+export default function ModuleMedia({ mod: rawMod }) {
+  // Drop any link that isn't plain http(s) before it reaches an href or src.
+  const mod = {
+    ...rawMod,
+    video_url: safeUrl(rawMod.video_url),
+    article_url: safeUrl(rawMod.article_url),
+    social_links: (rawMod.social_links || [])
+      .map((link) => ({ ...link, url: safeUrl(link.url) }))
+      .filter((link) => link.url),
+  };
   const embedUrl = mod.video_url ? getEmbedUrl(mod.video_url) : null;
   const isDirect = mod.video_url ? isDirectVideo(mod.video_url) : false;
 
-  const hasMedia = mod.video_url || mod.article_url || (mod.social_links && mod.social_links.length > 0);
+  const hasMedia = mod.video_url || mod.article_url || mod.social_links.length > 0;
   if (!hasMedia) return null;
 
   return (
