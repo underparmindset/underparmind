@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Users, TrendingUp, ChevronRight, Activity } from "lucide-react";
+import { Users, ChevronRight, Activity } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function Roster() {
