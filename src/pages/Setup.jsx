@@ -8,6 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowRight, User, Users, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Logo from "@/components/Logo";
+import SmsConsent from "@/components/SmsConsent";
+import { useAuth } from "@/lib/AuthContext";
 
 const GOALS = [
   "Improve my mental game",
@@ -30,6 +32,8 @@ export default function Setup() {
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [age, setAge] = useState("");
   const [coachingGoal, setCoachingGoal] = useState("");
+  const [smsOptIn, setSmsOptIn] = useState(false);
+  const { checkUserAuth } = useAuth();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [currentUser, setCurrentUser] = useState(null);
@@ -42,20 +46,22 @@ export default function Setup() {
     if (!firstName.trim()) return;
     setSaving(true);
     try {
-      await base44.auth.updateMe({
+      // The role is saved server-side and can only be chosen once.
+      const res = await base44.functions.invoke("completeProfile", {
         user_type: role,
         first_name: firstName.trim(),
         phone: phone.trim() || null,
         date_of_birth: dateOfBirth || null,
-        age: role === "player" && age ? parseInt(age) : null,
+        age: role === "player" && age ? parseInt(age, 10) : null,
         coaching_goal: role === "player" ? coachingGoal : null,
-        onboarded: true,
+        sms_opt_in: smsOptIn,
       });
+      const savedRole = res.data?.user_type || role;
 
       // If coach/parent, auto-accept any pending connection invitations.
       // linked_player_ids is intentionally NOT written from the client — access is
       // verified server-side from PlayerConnection records (see getPlayerData/getRosterData).
-      if (role === "coach" || role === "parent") {
+      if (savedRole === "coach" || savedRole === "parent") {
         try {
           await base44.functions.invoke("acceptPendingConnections", {});
         } catch (e) {
@@ -63,9 +69,10 @@ export default function Setup() {
         }
       }
 
-      navigate(role === "player" ? "/pricing" : "/roster");
+      await checkUserAuth();
+      navigate(savedRole === "player" ? "/pricing" : "/roster");
     } catch (err) {
-      setError(err.message || "Failed to save profile. Please try again.");
+      setError(err.response?.data?.error || "Failed to save profile. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -135,6 +142,7 @@ export default function Setup() {
               placeholder="(555) 123-4567"
               className="h-11"
             />
+            <SmsConsent checked={smsOptIn} onChange={setSmsOptIn} />
           </div>
 
           <div className="space-y-2">
