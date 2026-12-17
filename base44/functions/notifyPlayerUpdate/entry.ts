@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
 import { APP_URL } from '../../shared/stripeConfig.ts';
-import { isTrustedConnection, maskPhone, plainText, serverError } from '../../shared/security.ts';
+import { isTrustedConnection, maskPhone, plainText, serverError, textableNumber } from '../../shared/security.ts';
 
 const SMS_FOOTER = ' Reply STOP to opt out.';
 
@@ -87,12 +87,12 @@ export default async function (req: Request) {
     const emailsSent = emailResults.filter((r) => r.status === 'fulfilled').length;
     emailResults.filter((r) => r.status === 'rejected').forEach((r: any) => console.error('Email send failed:', r.reason));
 
-    // SMS only to recipients who opted in.
+    // SMS only to recipients who opted in and confirmed their number by code.
     const accountSid = Deno.env.get('TWILIO_ACCOUNT_SID');
     const authToken = Deno.env.get('TWILIO_AUTH_TOKEN');
     const fromNumber = Deno.env.get('TWILIO_PHONE_NUMBER');
     let smsSent = 0;
-    const smsRecipients = recipients.filter((rc) => rc.phone && rc.sms_opt_in === true);
+    const smsRecipients = recipients.filter((rc) => textableNumber(rc));
     if (smsRecipients.length > 0 && accountSid && authToken && fromNumber) {
       const auth = btoa(`${accountSid}:${authToken}`);
       const twilioUrl = `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`;
@@ -102,14 +102,14 @@ export default async function (req: Request) {
         const res = await fetch(twilioUrl, {
           method: 'POST',
           headers: { 'Authorization': `Basic ${auth}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({ From: fromNumber, To: rc.phone, Body: smsBody }).toString(),
+          body: new URLSearchParams({ From: fromNumber, To: textableNumber(rc)!, Body: smsBody }).toString(),
           signal: AbortSignal.timeout(10000)
         });
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           // 21610: recipient replied STOP — record the opt-out.
           if (err?.code === 21610) await svc.entities.User.update(rc.id, { sms_opt_in: false }).catch(() => {});
-          throw new Error(`Twilio ${res.status} ${err?.code || ''} to ${maskPhone(rc.phone)}`);
+          throw new Error(`Twilio ${res.status} ${err?.code || ''} to ${maskPhone(textableNumber(rc))}`);
         }
       }));
       smsSent = smsResults.filter((r) => r.status === 'fulfilled').length;
