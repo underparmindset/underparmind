@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import SmsConsent from "@/components/SmsConsent";
 import { format } from "date-fns";
 import {
   ArrowLeft,
@@ -45,6 +46,7 @@ export default function AccountSettings() {
     date_of_birth: "",
     age: "",
     coaching_goal: "",
+    sms_opt_in: false,
   });
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export default function AccountSettings() {
           date_of_birth: u?.date_of_birth || "",
           age: u?.age?.toString() || "",
           coaching_goal: u?.coaching_goal || "",
+          sms_opt_in: u?.sms_opt_in === true,
         });
       })
       .catch(() => {});
@@ -66,18 +69,19 @@ export default function AccountSettings() {
   const handleSave = async () => {
     setSaving(true);
     try {
-      await base44.auth.updateMe({
+      await base44.functions.invoke("completeProfile", {
         first_name: form.first_name.trim(),
         phone: form.phone.trim() || null,
         date_of_birth: form.date_of_birth || null,
-        age: form.age ? parseInt(form.age) : null,
+        age: form.age ? parseInt(form.age, 10) : null,
         coaching_goal: form.coaching_goal || null,
+        sms_opt_in: form.sms_opt_in,
       });
       toast.success("Profile updated!");
       const updated = await base44.auth.me();
       setUser(updated);
     } catch (err) {
-      toast.error(err.message || "Failed to update profile");
+      toast.error(err.response?.data?.error || "Failed to update profile");
     } finally {
       setSaving(false);
     }
@@ -128,7 +132,11 @@ export default function AccountSettings() {
                   onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                   placeholder="(555) 123-4567"
                 />
-                <p className="text-xs text-muted-foreground">Used for SMS training reminders</p>
+                <SmsConsent
+                  checked={form.sms_opt_in}
+                  onChange={(v) => setForm((f) => ({ ...f, sms_opt_in: v }))}
+                  disabled={!form.phone.trim()}
+                />
               </div>
 
               <div className="space-y-2">
