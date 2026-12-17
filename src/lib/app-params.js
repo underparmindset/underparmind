@@ -75,13 +75,13 @@ const getAppParams = () => {
 	const hasUrlToken = Boolean(new URLSearchParams(window.location.search).get('access_token'));
 	const acceptUrlToken = hasUrlToken && (editor || consumeLoginPending());
 
-	return {
-		appId: getAppParamValue("app_id", { defaultValue: import.meta.env.VITE_BASE44_APP_ID, trustUrl: editor, validate: isAppId }),
-		token: getAppParamValue("access_token", { trustUrl: acceptUrlToken }),
-		fromUrl: getAppParamValue("from_url", { defaultValue: window.location.href }),
-		functionsVersion: getAppParamValue("functions_version", { defaultValue: import.meta.env.VITE_BASE44_FUNCTIONS_VERSION, trustUrl: editor, validate: isFunctionsVersion }),
-		appBaseUrl: getAppParamValue("app_base_url", { defaultValue: import.meta.env.VITE_BASE44_APP_BASE_URL, trustUrl: editor, validate: isBase44Url }),
-	}
+	const appId = getAppParamValue("app_id", { defaultValue: import.meta.env.VITE_BASE44_APP_ID, trustUrl: editor, validate: isAppId });
+	const token = getAppParamValue("access_token", { trustUrl: acceptUrlToken });
+	const functionsVersion = getAppParamValue("functions_version", { defaultValue: import.meta.env.VITE_BASE44_FUNCTIONS_VERSION, trustUrl: editor, validate: isFunctionsVersion });
+	const appBaseUrl = getAppParamValue("app_base_url", { defaultValue: import.meta.env.VITE_BASE44_APP_BASE_URL, trustUrl: editor, validate: isBase44Url });
+	// Read last, so the return address never carries the parameters removed above.
+	const fromUrl = getAppParamValue("from_url", { defaultValue: window.location.href });
+	return { appId, token, fromUrl, functionsVersion, appBaseUrl };
 }
 
 
