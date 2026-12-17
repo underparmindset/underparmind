@@ -2,6 +2,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
+import { markLoginPending } from "@/lib/loginIntent";
 
 const AuthContext = createContext();
 
@@ -89,10 +90,12 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const checkUserAuth = async () => {
+  // silent: refresh the user without showing the loading state (used while
+  // waiting for a subscription to activate).
+  const checkUserAuth = async ({ silent = false } = {}) => {
     try {
       // Now check if the user is authenticated
-      setIsLoadingAuth(true);
+      if (!silent) setIsLoadingAuth(true);
       const currentUser = await base44.auth.me();
       setUser(currentUser);
       setIsAuthenticated(true);
@@ -129,6 +132,7 @@ export const AuthProvider = ({ children }) => {
 
   const navigateToLogin = () => {
     // Use the SDK's redirectToLogin method
+    markLoginPending();
     base44.auth.redirectToLogin(window.location.href);
   };
 
