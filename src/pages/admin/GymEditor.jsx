@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Plus, Star, X, Check, Link2, Video, Share2 } from "lucide-react";
 import { cn, safeUrl } from "@/lib/utils";
+import DOMPurify from "dompurify";
 import VideoInput from "@/components/gym/VideoInput";
 import RichTextEditor from "@/components/gym/RichTextEditor";
 import QuestionEditor from "@/components/gym/QuestionEditor";
@@ -148,6 +149,9 @@ export default function GymEditor() {
     const phaseInfo = getPhaseForWeek(form.week_number);
     const payload = {
       ...form,
+      // The editor's HTML export has a known XSS advisory (quill 2.0.3, no fix released):
+      // sanitize on save as well as on display.
+      content: DOMPurify.sanitize(form.content),
       category: dayInfo?.category || form.category,
       phase: phaseInfo?.id || "Foundation",
       is_assessment: isAssessmentWeek(form.week_number),
