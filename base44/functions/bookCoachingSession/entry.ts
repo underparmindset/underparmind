@@ -1,10 +1,11 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
 import Stripe from 'npm:stripe@17.3.1';
 import { COACHING_PRICE_ID } from '../../shared/stripeConfig.ts';
+import { getCoachTimezone } from '../../shared/calendar.ts';
+import { serverError } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
-    console.log("bookCoachingSession invoked at", new Date().toISOString());
     const base44 = createClientFromRequest(req);
 
     // Booking is done from the signed-in booking page; an anonymous caller must not
@@ -17,7 +18,7 @@ Deno.serve(async (req) => {
     }
     if (!caller) return Response.json({ error: 'Please sign in to book a coaching session.' }, { status: 401 });
 
-    const { session_id, slot_start, slot_end, name, email, tier } = await req.json();
+    const { session_id, slot_start, slot_end, name, email } = await req.json().catch(() => ({}));
 
     if (!session_id || !slot_start || !slot_end || !name || !email) {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
@@ -35,6 +36,15 @@ Deno.serve(async (req) => {
     // session could be redeemed to book a free coaching slot.
     if (stripeSession.mode !== 'payment') {
       return Response.json({ error: 'This checkout is not valid for booking a coaching session.' }, { status: 400 });
+    }
+    // The checkout must belong to the signed-in caller: by the user_id stamped at
+    // checkout, or (for older sessions without it) by the buyer's email.
+    const ownerId = stripeSession.metadata?.user_id;
+    const buyerEmail = String(stripeSession.customer_details?.email || stripeSession.customer_email || '').toLowerCase();
+    const callerEmail = String(caller.email || '').toLowerCase();
+    const ownsCheckout = ownerId ? ownerId === caller.id : Boolean(buyerEmail) && buyerEmail === callerEmail;
+    if (!ownsCheckout) {
+      return Response.json({ error: 'This payment belongs to a different account.' }, { status: 403 });
     }
     const lineItems = await stripe.checkout.sessions.listLineItems(session_id);
     const isCoaching = lineItems.data.some((li) => li.price?.id === COACHING_PRICE_ID);
@@ -72,7 +82,6 @@ Deno.serve(async (req) => {
     if (!cleanName) {
       return Response.json({ error: 'Please provide your name.' }, { status: 400 });
     }
-    const cleanTier = String(tier || 'Coaching Session').trim().slice(0, 60) || 'Coaching Session';
 
     // Prevent session replay: a paid checkout session may only be redeemed once.
     // Stripe metadata is a last-write-wins API with no precondition, so a
@@ -81,6 +90,7 @@ Deno.serve(async (req) => {
     // a record still in 'pending', so exactly one concurrent caller can flip it.
     const redemptions = () => base44.asServiceRole.entities.BookingRedemption;
     const claimToken = crypto.randomUUID();
+    const CLAIM_TTL_MS = 10 * 60 * 1000;
 
     const claimRedemption = async (sessionId: string) => {
       let records = await redemptions().filter({ checkout_session_id: sessionId });
@@ -94,11 +104,24 @@ Deno.serve(async (req) => {
           new Date(a.created_date).getTime() - new Date(b.created_date).getTime() ||
           String(a.id).localeCompare(String(b.id))
       )[0];
+      const now = new Date().toISOString();
       const result = await redemptions().updateMany(
         { id: target.id, status: 'pending' },
-        { $set: { status: 'claimed', claim_token: claimToken, claimed_at: new Date().toISOString() } }
+        { $set: { status: 'claimed', claim_token: claimToken, claimed_at: now } }
       );
-      return result?.updated === 1 ? target.id : null;
+      if (result?.updated === 1) return target.id;
+
+      // A claim left behind by a request that crashed mid-booking expires, so a
+      // paying customer is never stuck. Take it over atomically (same token match).
+      if (target.status === 'claimed' && target.claim_token &&
+          Date.now() - Date.parse(target.claimed_at || '1970-01-01') > CLAIM_TTL_MS) {
+        const takeover = await redemptions().updateMany(
+          { id: target.id, status: 'claimed', claim_token: target.claim_token },
+          { $set: { claim_token: claimToken, claimed_at: now } }
+        );
+        if (takeover?.updated === 1) return target.id;
+      }
+      return null;
     };
 
     const redemptionId = await claimRedemption(session_id);
@@ -119,17 +142,7 @@ Deno.serve(async (req) => {
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlecalendar');
     const authHeader = { 'Authorization': `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
 
-    // Get coach's timezone
-    let coachTimezone = 'America/Los_Angeles';
-    try {
-      const calRes = await fetch('https://www.googleapis.com/calendar/v3/users/me/calendarList/primary', { headers: authHeader });
-      if (calRes.ok) {
-        const calData = await calRes.json();
-        coachTimezone = calData.timeZone || coachTimezone;
-      }
-    } catch (e) {
-      console.error('Timezone fetch error:', e);
-    }
+    const coachTimezone = await getCoachTimezone(authHeader);
 
     // The slot must land on a real bookable boundary: on the hour, between 9am
     // and 6pm in the coach's timezone — exactly what availability offers.
@@ -164,7 +177,7 @@ Deno.serve(async (req) => {
 
     // Create calendar event with Google Meet conference data
     const event = {
-      summary: `Coaching Session: ${cleanTier}`,
+      summary: 'Coaching Session',
       description: `Coaching session with ${cleanName} (${cleanEmail})\n\nBooked via Under Par Mindset`,
       start: { dateTime: slotStart.toISOString(), timeZone: coachTimezone },
       end: { dateTime: slotEnd.toISOString(), timeZone: coachTimezone },
@@ -220,7 +233,6 @@ Deno.serve(async (req) => {
       timezone: coachTimezone
     });
   } catch (error) {
-    console.error('Booking error:', error);
-    return Response.json({ error: error.message }, { status: 500 });
+    return serverError('bookCoachingSession', error);
   }
 });
