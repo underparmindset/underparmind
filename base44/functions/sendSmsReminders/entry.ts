@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
-import { hasActiveSubscription, maskPhone, serverError } from '../../shared/security.ts';
+import { hasActiveSubscription, maskPhone, serverError, textableNumber } from '../../shared/security.ts';
 
 const PAGE = 500;
 const BATCH = 10;
@@ -48,8 +48,7 @@ Deno.serve(async (req) => {
     let recipients = users.filter((u) =>
       (u.user_type || 'player') === 'player' &&
       u.onboarded === true &&
-      u.phone &&
-      u.sms_opt_in === true &&
+      textableNumber(u) &&
       hasActiveSubscription(u)
     );
 
@@ -73,14 +72,14 @@ Deno.serve(async (req) => {
       const response = await fetch(twilioUrl, {
         method: 'POST',
         headers: { 'Authorization': `Basic ${auth}`, 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ From: fromNumber, To: player.phone, Body: messageBody + SMS_FOOTER }).toString(),
+        body: new URLSearchParams({ From: fromNumber, To: textableNumber(player)!, Body: messageBody + SMS_FOOTER }).toString(),
         signal: AbortSignal.timeout(10000),
       });
       if (response.ok) return;
       const err = await response.json().catch(() => ({}));
       // 21610: the number replied STOP — record the opt-out so we stop trying.
       if (err?.code === 21610) await svc.User.update(player.id, { sms_opt_in: false }).catch(() => {});
-      throw new Error(`Twilio ${response.status} ${err?.code || ''} to ${maskPhone(player.phone)}`);
+      throw new Error(`Twilio ${response.status} ${err?.code || ''} to ${maskPhone(textableNumber(player))}`);
     };
 
     // Send in parallel batches.
