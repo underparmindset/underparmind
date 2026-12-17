@@ -10,7 +10,7 @@
         "update"
       ]
     },
-    "condition": null
+    "condition": "${ (.trigger.old_data == null) or ((.trigger.old_data.status // \"open\") != (.trigger.data.status // \"open\")) }"
   },
   "definition": {
     "document": {
