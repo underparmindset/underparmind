@@ -43,6 +43,10 @@
     "admin_reply": {
       "type": "string",
       "description": "Admin's response to the ticket"
+    },
+    "requester_id": {
+      "type": "string",
+      "description": "User ID of the signed-in requester (set server-side)"
     }
   },
   "required": [
@@ -50,11 +54,18 @@
     "message"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
     "read": {
       "$or": [
         {
           "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.requester_id": "{{user.id}}"
         },
         {
           "user_condition": {
