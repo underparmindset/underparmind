@@ -261,3 +261,7 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* Quill 2 saves every list as <ol> and marks bullets with data-list. */
+.content-rendered li[data-list="bullet"] { list-style-type: disc; }
+.content-rendered li[data-list="ordered"] { list-style-type: decimal; }
+.content-rendered .ql-ui { display: none; }
