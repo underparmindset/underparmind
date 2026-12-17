@@ -22,7 +22,7 @@ export default function MentalGym() {
 
   const { data: progress = [] } = useQuery({
     queryKey: ["moduleProgress"],
-    queryFn: () => base44.entities.ModuleProgress.list(),
+    queryFn: () => base44.entities.ModuleProgress.list("-created_date", 1000),
   });
 
   // Build week -> { day -> module } map
