@@ -19,3 +19,21 @@ export function safeUrl(url) {
     return null;
   }
 }
+
+// Mirrors normalizePhone in base44/shared/security.ts: E.164, +1 for 10-digit numbers.
+export function normalizePhone(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+  const digits = s.replace(/\D/g, "");
+  if (!s.startsWith("+")) {
+    if (digits.length === 10) return `+1${digits}`;
+    if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
+    return null;
+  }
+  return digits.length >= 8 && digits.length <= 15 && !digits.startsWith("0") ? `+${digits}` : null;
+}
+
+// True when the number on the profile is the one the user confirmed by code.
+export function isPhoneVerified(user) {
+  return Boolean(user?.phone_verified_number) && normalizePhone(user?.phone) === user.phone_verified_number;
+}
