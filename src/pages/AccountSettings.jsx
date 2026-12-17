@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import SmsConsent from "@/components/SmsConsent";
+import PhoneVerify from "@/components/PhoneVerify";
 import { format } from "date-fns";
 import {
   ArrowLeft,
@@ -137,6 +138,11 @@ export default function AccountSettings() {
                   onChange={(v) => setForm((f) => ({ ...f, sms_opt_in: v }))}
                   disabled={!form.phone.trim()}
                 />
+                {form.phone.trim() === (user.phone || "") && form.sms_opt_in === (user.sms_opt_in === true) ? (
+                  <PhoneVerify user={user} onVerified={() => base44.auth.me().then(setUser)} />
+                ) : (
+                  form.sms_opt_in && <p className="text-xs text-muted-foreground">Save your changes, then confirm your number by text.</p>
+                )}
               </div>
 
               <div className="space-y-2">
