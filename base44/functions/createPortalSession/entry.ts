@@ -1,24 +1,21 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.67';
 import Stripe from 'npm:stripe@17.3.1';
-import { ALLOWED_ORIGINS } from '../../shared/stripeConfig.ts';
+import { resolveOrigin } from '../../shared/stripeConfig.ts';
+import { serverError } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
-    // Only honor a client-supplied Origin if it matches the app's known domains;
-    // otherwise fall back to the app's published domain. Prevents open redirect.
-    const requestOrigin = req.headers.get('origin');
-    const origin = (requestOrigin && ALLOWED_ORIGINS.includes(requestOrigin))
-      ? requestOrigin
-      : ALLOWED_ORIGINS[0];
+    const origin = resolveOrigin(req);
 
     let user;
     try {
       user = await base44.auth.me();
     } catch (e) {
-      return Response.json({ error: 'Authentication required' }, { status: 401 });
+      user = null;
     }
+    if (!user) return Response.json({ error: 'Authentication required' }, { status: 401 });
 
     // The billing portal is authorized from Stripe itself, never from the app's
     // User record: a customer only counts as this caller's when Stripe says so
@@ -61,7 +58,6 @@ Deno.serve(async (req) => {
 
     return Response.json({ url: session.url });
   } catch (error) {
-    console.error('Portal session error:', error);
-    return Response.json({ error: error.message }, { status: 500 });
+    return serverError('createPortalSession', error);
   }
 });
