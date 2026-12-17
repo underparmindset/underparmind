@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, Flame, Calendar } from "lucide-react";
 import { format, parseISO } from "date-fns";
-import { cn } from "@/lib/utils";
 import PastReportDialog from "@/components/focus/PastReportDialog";
 
 export default function PlayerWinTheDay({ reports }) {
