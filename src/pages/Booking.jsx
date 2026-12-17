@@ -10,7 +10,6 @@ export default function Booking() {
   const urlParams = new URLSearchParams(window.location.search);
   const checkoutSuccess = urlParams.get("checkout") === "success";
   const sessionId = urlParams.get("session_id");
-  const tier = urlParams.get("tier") || "Coaching Session";
 
   const [availability, setAvailability] = useState(null);
   const [loadingSlots, setLoadingSlots] = useState(true);
@@ -45,7 +44,6 @@ export default function Booking() {
         slot_end: selectedSlot.end,
         name: name.trim(),
         email: email.trim(),
-        tier,
       });
       setConfirmation(res.data);
     } catch (err) {
@@ -160,7 +158,7 @@ export default function Booking() {
       <div>
         <h1 className="text-2xl md:text-3xl font-display font-bold">Book Your Coaching Session</h1>
         <p className="text-muted-foreground text-sm mt-1">
-          {tier} · 60 minutes · <span className="text-primary font-medium">Payment confirmed ✓</span>
+          Coaching Session · 60 minutes · <span className="text-primary font-medium">Payment confirmed ✓</span>
         </p>
       </div>
 
