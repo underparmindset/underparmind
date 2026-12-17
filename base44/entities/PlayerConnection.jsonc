@@ -33,6 +33,13 @@
     "coach_parent_id": {
       "type": "string",
       "description": "User ID of the coach/parent once they accept"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "invite"
+      ],
+      "description": "Set by the inviteCoachParent function. Only server-issued invitations are trusted for data access."
     }
   },
   "required": [
@@ -42,7 +49,9 @@
   ],
   "rls": {
     "create": {
-      "data.player_id": "{{user.id}}"
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -50,15 +59,34 @@
           "created_by_id": "{{user.id}}"
         },
         {
+          "data.player_id": "{{user.id}}"
+        },
+        {
           "data.invited_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
         }
       ]
     },
     "update": {
-      "created_by_id": "{{user.id}}"
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "delete": {
-      "created_by_id": "{{user.id}}"
+      "$or": [
+        {
+          "data.player_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     }
   }
 }
