@@ -1,5 +1,6 @@
 import { appParams } from '@/lib/app-params';
 import { base44 } from '@/api/base44Client';
+import { markLoginPending } from '@/lib/loginIntent';
 
 function authPath(suffix) {
   if (!/^[a-f0-9]{24}$/i.test(appParams.appId)) throw new Error('Invalid app ID');
@@ -32,6 +33,7 @@ export async function continueMfa(result, returnTo) {
   sessionStorage.setItem(`app-mfa-pkce:${appParams.appId}`, verifier);
   const url = new URL('/auth/mfa', window.location.origin);
   url.search = new URLSearchParams({ app_id: appParams.appId, mfa_code: code, from_url: returnTo });
+  markLoginPending();
   window.location.assign(url.href);
 }
 
@@ -40,9 +42,10 @@ export async function loginWithSocial(provider, returnTo) {
   const response = await fetch(`/api/apps/public/login-info/by-id/${appParams.appId}`);
   if (!response.ok) throw new Error('Unable to load sign-in options');
   const info = await response.json();
-  if (info.auth_config?.mfa_policy !== 'required') return base44.auth.loginWithProvider(provider, returnTo);
+  if (info.auth_config?.mfa_policy !== 'required') { markLoginPending(); return base44.auth.loginWithProvider(provider, returnTo); }
   const url = new URL('/auth/mfa', window.location.origin);
   url.search = new URLSearchParams({ app_id: appParams.appId, oauth_start: provider, from_url: returnTo });
+  markLoginPending();
   window.location.assign(url.href);
 }
 
