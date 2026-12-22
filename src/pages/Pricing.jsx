@@ -95,7 +95,7 @@ export default function Pricing() {
         <div className="text-center mb-8">
           <Logo className="h-16 w-auto mx-auto mb-4" />
           <h1 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground">Choose Your Plan</h1>
-          <p className="text-primary-foreground/70 mt-2">Train your mind like you train your swing.</p>
+          <p className="text-primary-foreground/85 mt-2">Train your mind like you train your swing.</p>
         </div>
 
         {checkoutPending && (
@@ -117,8 +117,8 @@ export default function Pricing() {
         )}
 
         {error && !inIframe && (
-          <div className="mb-6 p-4 rounded-xl bg-destructive/15 border border-destructive/30 flex items-start gap-3 max-w-2xl mx-auto">
-            <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 rounded-xl bg-destructive border border-white/30 flex items-start gap-3 max-w-2xl mx-auto">
+            <AlertCircle className="w-5 h-5 text-white flex-shrink-0 mt-0.5" />
             <p className="text-sm text-destructive-foreground">{error}</p>
           </div>
         )}
@@ -179,30 +179,31 @@ export default function Pricing() {
               value={promoCode}
               onChange={(e) => setPromoCode(e.target.value)}
               placeholder="Enter promo code"
-              className="flex-1 h-11 rounded-lg border border-white/30 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/50 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+              aria-label="Promo code"
+              className="flex-1 h-11 rounded-lg border border-white/50 bg-white/10 text-primary-foreground placeholder:text-primary-foreground/70 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
-          <p className="text-primary-foreground/50 text-xs mt-2 text-center">
+          <p className="text-primary-foreground/80 text-xs mt-2 text-center">
             Apply your code at checkout for any plan.
           </p>
         </div>
 
         <div className="mt-8 text-center">
-          <p className="text-primary-foreground/60 text-sm flex items-center justify-center gap-2">
+          <p className="text-primary-foreground/80 text-sm flex items-center justify-center gap-2">
             <Shield className="w-4 h-4" />
             Secure payment powered by Stripe. Cancel anytime.
           </p>
-          <p className="text-primary-foreground/40 text-xs mt-3">
+          <p className="text-primary-foreground/80 text-xs mt-3">
             By subscribing, you agree to our{" "}
-            <Link to="/terms" className="underline hover:text-primary-foreground/60">Terms of Service</Link>
+            <Link to="/terms" className="underline hover:text-primary-foreground/80">Terms of Service</Link>
             {" "}and{" "}
-            <Link to="/privacy" className="underline hover:text-primary-foreground/60">Privacy Policy</Link>.
+            <Link to="/privacy" className="underline hover:text-primary-foreground/80">Privacy Policy</Link>.
           </p>
           {isAuthenticated && (
-            <p className="text-primary-foreground/60 text-xs mt-4 flex items-center justify-center gap-3">
-              <Link to="/settings" className="underline hover:text-primary-foreground">Account settings</Link>
-              <Link to="/support" className="underline hover:text-primary-foreground">Support</Link>
-              <button type="button" onClick={() => logout()} className="underline hover:text-primary-foreground">Sign out</button>
+            <p className="text-primary-foreground/80 text-xs mt-4 flex items-center justify-center gap-3">
+              <Link to="/settings" className="py-3 underline hover:text-primary-foreground">Account settings</Link>
+              <Link to="/support" className="py-3 underline hover:text-primary-foreground">Support</Link>
+              <button type="button" onClick={() => logout()} className="py-3 underline hover:text-primary-foreground">Sign out</button>
             </p>
           )}
         </div>

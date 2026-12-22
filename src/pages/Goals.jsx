@@ -94,21 +94,21 @@ export default function Goals() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="bg-card rounded-xl border border-border p-4 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Weekly</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Weekly</p>
           <p className="text-xl font-bold mt-1">{weekHit}/{weekGoals.length}</p>
         </div>
         <div className="bg-card rounded-xl border border-border p-4 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Monthly</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Monthly</p>
           <p className="text-xl font-bold mt-1">{monthHit}/{monthGoals.length}</p>
         </div>
         <div className="bg-card rounded-xl border border-border p-4 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Quarterly</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Quarterly</p>
           <p className="text-xl font-bold mt-1">{quarterHit}/{quarterGoals.length}</p>
         </div>
         <div className="bg-card rounded-xl border border-border p-4 text-center">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Hit Rate</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Hit Rate</p>
           <p className="text-xl font-bold text-primary mt-1">{hitRate}%</p>
-          {hitRate >= 50 && hitRate <= 70 && <p className="text-[9px] text-accent font-medium mt-0.5">Sweet spot</p>}
+          {hitRate >= 50 && hitRate <= 70 && <p className="text-xs text-gold font-medium mt-0.5">Sweet spot</p>}
         </div>
       </div>
 
@@ -146,20 +146,20 @@ function GoalCard({ goal, onMark }) {
   return (
     <div className={cn(
       "bg-card rounded-xl border p-4 flex flex-col gap-2",
-      isOpen ? "border-border" : "border-border/50 opacity-70"
+      isOpen ? "border-border" : "border-border bg-muted/50"
     )}>
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex-1">
-          <p className="font-medium text-sm">{goal.goal_text}</p>
-          {goal.measure && <p className="text-xs text-muted-foreground mt-0.5">📏 {goal.measure}</p>}
+          <p className="font-semibold">{goal.goal_text}</p>
+          {goal.measure && <p className="text-xs text-muted-foreground mt-0.5">Measure: {goal.measure}</p>}
           <div className="flex items-center gap-2 mt-2">
-            <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1 text-xs text-muted-foreground">
               <Eye className="w-3 h-3" /> Visible to parents & coach
             </span>
             <span className={cn(
-              "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase",
-              goal.status === "open" && "bg-blue-100 text-blue-700",
-              goal.status === "hit" && "bg-primary/10 text-primary",
+              "px-2 py-0.5 rounded-full text-xs font-bold capitalize",
+              goal.status === "open" && "bg-blue-100 text-blue-800",
+              goal.status === "hit" && "bg-success/10 text-success",
               goal.status === "missed" && "bg-destructive/10 text-destructive"
             )}>{goal.status}</span>
           </div>
@@ -168,15 +168,17 @@ function GoalCard({ goal, onMark }) {
           <div className="flex gap-1.5 flex-shrink-0">
             <button
               onClick={() => onMark(goal.id, "hit")}
-              className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary/20 transition-colors"
+              aria-label={`Mark "${goal.goal_text}" as hit`}
+              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-success px-4 text-sm font-semibold text-success transition-colors hover:bg-success/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none"
             >
-              <Trophy className="w-4 h-4" />
+              <Trophy className="w-4 h-4" aria-hidden="true" /> Hit
             </button>
             <button
               onClick={() => onMark(goal.id, "missed")}
-              className="w-8 h-8 rounded-full bg-destructive/10 text-destructive flex items-center justify-center hover:bg-destructive/20 transition-colors"
+              aria-label={`Mark "${goal.goal_text}" as missed`}
+              className="flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-input px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-none"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" aria-hidden="true" /> Missed
             </button>
           </div>
         )}

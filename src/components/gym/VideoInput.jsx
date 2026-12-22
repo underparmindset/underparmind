@@ -64,13 +64,13 @@ export default function VideoInput({ value, onChange }) {
       >
         {uploading ? (
           <>
-            <Loader2 className="w-8 h-8 animate-spin text-accent" />
-            <p className="text-sm font-medium text-accent">Uploading video...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-gold" />
+            <p className="text-sm font-medium text-gold">Uploading video...</p>
           </>
         ) : (
           <>
             <div className="w-12 h-12 rounded-full bg-accent/15 flex items-center justify-center">
-              <Upload className="w-6 h-6 text-accent" />
+              <Upload className="w-6 h-6 text-gold" />
             </div>
             <p className="text-sm font-semibold text-foreground">Upload Video File</p>
             <p className="text-xs text-muted-foreground">Click here to select an MP4, MOV, or WebM file</p>

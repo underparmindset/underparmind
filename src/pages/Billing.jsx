@@ -57,7 +57,8 @@ export default function Billing() {
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 -ml-2 text-primary-foreground/80 hover:text-primary-foreground"
+            aria-label="Back"
+            className="flex h-11 w-11 -ml-2 items-center justify-center text-primary-foreground/80 hover:text-primary-foreground"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -154,7 +155,7 @@ export default function Billing() {
               </div>
               <p className="text-sm text-muted-foreground">
                 Coaching sessions are purchased separately and don't require a subscription.{" "}
-                <Link to="/coaching" className="text-primary font-medium hover:underline">
+                <Link to="/coaching" className="text-primary font-semibold underline underline-offset-4">
                   Book a session
                 </Link>
               </p>
@@ -165,7 +166,7 @@ export default function Billing() {
               <h3 className="font-display font-bold text-sm mb-1">Billing Questions?</h3>
               <p className="text-sm text-muted-foreground">
                 If you have questions about charges, refunds, or payment issues,{" "}
-                <Link to="/support" className="text-primary font-medium hover:underline">
+                <Link to="/support" className="text-primary font-semibold underline underline-offset-4">
                   contact our support team
                 </Link>
                 .

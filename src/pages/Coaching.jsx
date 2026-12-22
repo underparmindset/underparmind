@@ -84,9 +84,9 @@ export default function Coaching() {
             Helping players aged 13 and up build the mental habits that win tournaments.
           </p>
           <div className="flex flex-wrap gap-2 mt-3 justify-center md:justify-start">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary/10 text-primary">Mental Performance</span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accent/15 text-accent">Junior Golf</span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700">Tournament Prep</span>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">Mental Performance</span>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent/15 text-gold">Junior Golf</span>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Tournament Prep</span>
           </div>
         </div>
         <Button onClick={() => handleCheckout(SESSIONS[0])} disabled={loadingSession !== null} className="bg-primary hover:bg-primary/90 flex-shrink-0">
@@ -101,7 +101,8 @@ export default function Coaching() {
           value={promoCode}
           onChange={(e) => setPromoCode(e.target.value)}
           placeholder="Enter promo code"
-          className="flex-1 h-9 rounded-md border border-input bg-transparent px-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+          aria-label="Promo code"
+          className="flex-1 h-11 rounded-md border border-input bg-card px-3 text-base md:h-10 md:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
         />
       </div>
 
@@ -120,7 +121,7 @@ export default function Coaching() {
                 <span className="text-muted-foreground text-sm"> /session</span>
               </div>
               {session.duration && (
-                <span className="inline-block text-xs font-semibold bg-accent/15 text-accent px-2.5 py-0.5 rounded-full self-start">
+                <span className="inline-block text-xs font-semibold bg-accent/15 text-gold px-2.5 py-0.5 rounded-full self-start">
                   {session.duration}
                 </span>
               )}

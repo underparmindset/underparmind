@@ -23,7 +23,7 @@ export default function PlayerMentalGym({ playerId, progress }) {
   if (allModules.length === 0) return null;
 
   return (
-    <div className="bg-card rounded-xl border border-border p-5">
+    <div className="min-w-0 bg-card rounded-xl border border-border p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display font-bold text-lg flex items-center gap-2">
           <Dumbbell className="w-5 h-5 text-primary" /> Mental Gym Progress
@@ -45,7 +45,7 @@ export default function PlayerMentalGym({ playerId, progress }) {
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{p.module.title}</p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[10px] font-bold uppercase text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-bold uppercase text-primary bg-primary/10 px-2 py-0.5 rounded-full">
                     {p.module.category}
                   </span>
                   {p.completed_date && (

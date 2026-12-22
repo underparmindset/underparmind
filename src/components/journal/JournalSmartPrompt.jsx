@@ -38,16 +38,17 @@ export default function JournalSmartPrompt({ entries, onPrompt }) {
     <div className="bg-accent/10 border border-accent/20 rounded-xl p-5">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-accent" />
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent">AI-Powered Prompt</p>
+          <Sparkles className="w-4 h-4 text-gold" />
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold">AI-Powered Prompt</p>
         </div>
         <button
           onClick={generatePrompt}
           disabled={loading}
-          className="p-1 hover:bg-accent/10 rounded-md transition-colors disabled:opacity-50"
+          className="-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors disabled:opacity-50"
           title="Generate a new prompt"
+          aria-label="Generate a new prompt"
         >
-          <RefreshCw className={`w-3.5 h-3.5 text-accent ${loading ? "animate-spin" : ""}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-gold ${loading ? "animate-spin" : ""}`} />
         </button>
       </div>
       {loading ? (

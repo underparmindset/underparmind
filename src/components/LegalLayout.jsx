@@ -20,7 +20,8 @@ export default function LegalLayout({ title, icon: Icon, lastUpdated, children }
         <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link
             to="/"
-            className="p-2 -ml-2 text-primary-foreground/80 hover:text-primary-foreground"
+            aria-label="Back"
+            className="flex h-11 w-11 -ml-2 items-center justify-center text-primary-foreground/80 hover:text-primary-foreground"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -41,7 +42,7 @@ export default function LegalLayout({ title, icon: Icon, lastUpdated, children }
         <div className="mt-8 pt-6 border-t border-border">
           <p className="text-xs text-muted-foreground">
             Questions?{" "}
-            <Link to="/support" className="text-primary font-medium hover:underline">
+            <Link to="/support" className="text-primary font-semibold underline underline-offset-4">
               Contact our support team
             </Link>
           </p>

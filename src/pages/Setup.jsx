@@ -107,7 +107,7 @@ export default function Setup() {
         <div className="text-center mb-8">
           <Logo className="h-16 w-auto mx-auto mb-4" />
           <h1 className="text-3xl font-display font-bold text-primary-foreground">Welcome to UnderParMind</h1>
-          <p className="text-primary-foreground/70 mt-2">Let's set up your profile</p>
+          <p className="text-primary-foreground/85 mt-2">Let's set up your profile</p>
         </div>
 
         <div className="bg-card rounded-2xl p-6 space-y-5 shadow-xl">

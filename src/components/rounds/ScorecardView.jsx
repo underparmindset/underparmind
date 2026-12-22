@@ -45,7 +45,7 @@ function NineTable({ label, start, round }) {
                     className={cn(
                       "text-center px-1 py-1.5 font-bold",
                       v == null && "text-muted-foreground",
-                      v != null && p && v < p && "text-secondary",
+                      v != null && p && v < p && "text-success",
                       v != null && p && v === p && "text-foreground",
                       v != null && p && v > p && "text-destructive"
                     )}
@@ -71,7 +71,7 @@ function NineTable({ label, start, round }) {
               <td className="text-left px-2 py-1.5 text-muted-foreground">FIR</td>
               {idxs.map((i) => (
                 <td key={i} className="text-center px-1 py-1.5">
-                  {fir[i] ? <span className="text-secondary font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
+                  {fir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
                 </td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">
@@ -82,7 +82,7 @@ function NineTable({ label, start, round }) {
               <td className="text-left px-2 py-1.5 text-muted-foreground">GIR</td>
               {idxs.map((i) => (
                 <td key={i} className="text-center px-1 py-1.5">
-                  {gir[i] ? <span className="text-secondary font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
+                  {gir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
                 </td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">

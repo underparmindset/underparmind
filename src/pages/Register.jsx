@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UserPlus, Mail, Lock, Loader2, Phone, CalendarDays } from "lucide-react";
+import { Mail, Lock, Loader2, Phone, CalendarDays } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
@@ -100,7 +100,6 @@ export default function Register() {
   if (showOtp) {
     return (
       <AuthLayout
-        icon={Mail}
         title="Verify your email"
         subtitle={`We sent a code to ${email}`}
       >
@@ -143,7 +142,7 @@ export default function Register() {
         </Button>
         <p className="text-center text-sm text-muted-foreground mt-4">
           Didn't receive the code?{" "}
-          <button onClick={handleResend} className="text-primary font-medium hover:underline">
+          <button onClick={handleResend} className="text-primary font-semibold underline underline-offset-4">
             Resend
           </button>
         </p>
@@ -153,17 +152,16 @@ export default function Register() {
 
   return (
     <AuthLayout
-      icon={UserPlus}
       title="Create your account"
       subtitle="Sign up to get started"
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="text-primary font-medium hover:underline">
+          <Link to="/login" className="text-primary font-semibold underline underline-offset-4">
             Log in
           </Link>
           <span className="mx-2">·</span>
-          <Link to="/pricing" className="text-primary font-medium hover:underline">
+          <Link to="/pricing" className="text-primary font-semibold underline underline-offset-4">
             View plans
           </Link>
         </>
@@ -297,9 +295,9 @@ export default function Register() {
       </form>
       <p className="text-center text-xs text-muted-foreground mt-4">
         By creating an account, you agree to our{" "}
-        <Link to="/terms" className="text-primary font-medium hover:underline">Terms</Link>
+        <Link to="/terms" className="text-primary font-semibold underline underline-offset-4">Terms</Link>
         {" "}and{" "}
-        <Link to="/privacy" className="text-primary font-medium hover:underline">Privacy Policy</Link>.
+        <Link to="/privacy" className="text-primary font-semibold underline underline-offset-4">Privacy Policy</Link>.
       </p>
     </AuthLayout>
   );

@@ -74,7 +74,7 @@ export default function PastReportDialog({ report, onClose }) {
                 {filledTasks.map((t, i) => (
                   <li key={t.id} className="flex items-start gap-2">
                     <span className="font-semibold text-foreground">{i + 1}.</span>
-                    <span className={t.done ? "line-through opacity-60" : ""}>
+                    <span className={t.done ? "line-through text-muted-foreground" : ""}>
                       {t.task_text}
                     </span>
                     {t.done && <Check className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />}
@@ -88,7 +88,7 @@ export default function PastReportDialog({ report, onClose }) {
           {gratitude.length > 0 && (
             <div>
               <h3 className="font-display font-bold text-sm mb-2 flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-accent" /> Gratitude
+                <Flame className="w-3.5 h-3.5 text-gold" /> Gratitude
               </h3>
               <ol className="space-y-1.5 list-decimal list-inside text-sm text-muted-foreground">
                 {gratitude.map((g, i) => (

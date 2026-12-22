@@ -80,7 +80,7 @@ export default function Journal() {
       <div>
         <h1 className="text-2xl md:text-3xl font-display font-bold">Journal</h1>
         <p className="text-muted-foreground text-sm mt-1 flex items-center gap-2">
-          <Flame className="w-4 h-4 text-accent" /> {streak}-day journal streak
+          <Flame className="w-4 h-4 text-gold" /> {streak}-day journal streak
         </p>
       </div>
 
@@ -111,12 +111,12 @@ export default function Journal() {
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-semibold text-primary">{format(new Date(entry.entry_date), "MMM d, yyyy")}</span>
                   {editingId !== entry.id && (
-                    <button onClick={() => startEdit(entry)} className="p-1 hover:bg-muted rounded-md transition-colors" title="Edit entry">
+                    <button onClick={() => startEdit(entry)} className="-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors" title="Edit entry" aria-label="Edit entry">
                       <PenLine className="w-3.5 h-3.5 text-muted-foreground" />
                     </button>
                   )}
                 </div>
-                {entry.prompt && <p className="text-[11px] text-accent font-medium mb-1 italic">{entry.prompt}</p>}
+                {entry.prompt && <p className="text-xs text-gold font-medium mb-1 italic">{entry.prompt}</p>}
                 
                 {editingId === entry.id ? (
                   <div className="mt-3 space-y-2">

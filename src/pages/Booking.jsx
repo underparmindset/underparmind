@@ -66,7 +66,7 @@ export default function Booking() {
     return (
       <div className="max-w-md mx-auto text-center py-12">
         <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
-          <Calendar className="w-8 h-8 text-accent" />
+          <Calendar className="w-8 h-8 text-gold" />
         </div>
         <h1 className="text-2xl font-display font-bold mb-2">Book Your Session</h1>
         <p className="text-muted-foreground text-sm mb-6">
@@ -195,7 +195,7 @@ export default function Booking() {
                 >
                   <p className="text-xs font-semibold uppercase">{d.weekday}</p>
                   <p className="text-sm font-bold mt-0.5">{d.dayLabel}</p>
-                  <p className={cn("text-[10px] mt-1", selectedDateIdx === idx ? "text-primary-foreground/70" : "text-muted-foreground")}>
+                  <p className={cn("text-xs mt-1", selectedDateIdx === idx ? "text-primary-foreground/70" : "text-muted-foreground")}>
                     {d.slots.length} slots
                   </p>
                 </button>

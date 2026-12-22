@@ -180,7 +180,7 @@ export default function MentalGym() {
           <p className="text-2xl font-display font-bold text-primary">
             {currentWeek || maxWeekWithContent || 0}
           </p>
-          <p className="text-[10px] uppercase text-muted-foreground">of {TOTAL_WEEKS}</p>
+          <p className="text-xs uppercase text-muted-foreground">of {TOTAL_WEEKS}</p>
         </div>
       </div>
 

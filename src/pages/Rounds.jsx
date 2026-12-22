@@ -37,16 +37,17 @@ export default function Rounds() {
         </Button>
       </div>
 
-      <div className="flex gap-1 flex-wrap">
+      <div className="flex gap-1.5 flex-wrap">
         {FILTERS.map((f) => (
           <button
             key={f}
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
             className={cn(
-              "px-3 py-1 rounded-full text-xs font-medium transition-colors",
+              "min-h-11 md:min-h-9 px-3.5 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               filter === f
-                ? "bg-accent text-accent-foreground"
-                : "bg-muted text-foreground/60 hover:bg-muted/80"
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
             )}
           >
             {f}

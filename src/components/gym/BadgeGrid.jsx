@@ -8,7 +8,7 @@ function BadgeItem({ badge, earned }) {
     <div
       className={cn(
         "flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition-all",
-        earned ? "border-primary/30 bg-primary/5" : "border-border bg-muted/20 opacity-50 grayscale"
+        earned ? "border-primary/30 bg-primary/5" : "border-dashed border-border bg-muted/40"
       )}
     >
       <div
@@ -73,7 +73,7 @@ export default function BadgeGrid({ streak = 0, weeksCompleted = 0, blockBadges 
       <div>
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-display font-bold text-sm flex items-center gap-1.5">
-            🔥 Daily Streak Badges
+            Daily Streak Badges
           </h3>
           <span className="text-xs text-muted-foreground">
             Best: {streak} day{streak !== 1 ? "s" : ""}
@@ -90,7 +90,7 @@ export default function BadgeGrid({ streak = 0, weeksCompleted = 0, blockBadges 
       <div>
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-display font-bold text-sm flex items-center gap-1.5">
-            🏆 Weekly Completion Badges
+            Weekly Completion Badges
           </h3>
           <span className="text-xs text-muted-foreground">
             {weeksCompleted} week{weeksCompleted !== 1 ? "s" : ""} complete
@@ -105,7 +105,7 @@ export default function BadgeGrid({ streak = 0, weeksCompleted = 0, blockBadges 
 
       {/* Block test badges */}
       <WeekBadgeSection
-        title="🚩 Block Test Badges"
+        title="Block Test Badges"
         caption="cleared"
         badges={BLOCK_BADGES}
         earnedIds={earnedBlockIds}
@@ -113,7 +113,7 @@ export default function BadgeGrid({ streak = 0, weeksCompleted = 0, blockBadges 
 
       {/* Habit stack badges */}
       <WeekBadgeSection
-        title="🔗 Habit Stack Badges"
+        title="Habit Stack Badges"
         caption="built"
         badges={HABIT_BADGES}
         earnedIds={earnedHabitIds}

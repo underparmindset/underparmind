@@ -62,9 +62,9 @@ export default function QuestionPlayer({ moduleId, questions = [], savedResponse
     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="font-display font-bold text-sm flex items-center gap-2">
-          <Lightbulb className="w-4 h-4 text-accent" /> Apply It
+          <Lightbulb className="w-4 h-4 text-gold" /> Apply It
         </h3>
-        <span className="text-[11px] text-muted-foreground font-medium">
+        <span className="text-xs text-muted-foreground font-medium">
           {answeredCount} of {questions.length} answered
         </span>
       </div>
@@ -80,7 +80,7 @@ export default function QuestionPlayer({ moduleId, questions = [], savedResponse
         return (
           <div key={qi} className="space-y-2 rounded-lg bg-background/40 border border-border p-3">
             <p className="text-sm font-semibold leading-snug">
-              <span className="text-accent mr-1.5">{qi + 1}.</span>
+              <span className="text-gold mr-1.5">{qi + 1}.</span>
               {q.prompt}
             </p>
 
@@ -99,7 +99,7 @@ export default function QuestionPlayer({ moduleId, questions = [], savedResponse
                       className={cn(
                         "w-full flex items-center gap-2 text-left text-sm px-3 py-2 rounded-lg border transition-colors",
                         isRight
-                          ? "border-green-500/70 bg-green-500/10"
+                          ? "border-green-600/70 bg-green-500/10"
                           : isWrong
                           ? "border-destructive/70 bg-destructive/10"
                           : isPicked
@@ -109,9 +109,9 @@ export default function QuestionPlayer({ moduleId, questions = [], savedResponse
                     >
                       <span
                         className={cn(
-                          "w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-[10px] font-bold",
+                          "w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-xs font-bold",
                           isRight
-                            ? "border-green-500 text-green-500"
+                            ? "border-green-600 text-green-700"
                             : isWrong
                             ? "border-destructive text-destructive"
                             : "border-border text-muted-foreground"
@@ -151,9 +151,9 @@ export default function QuestionPlayer({ moduleId, questions = [], savedResponse
 
       <div className="flex items-center justify-end gap-3">
         {saving ? (
-          <span className="text-[11px] text-muted-foreground">Saving...</span>
+          <span className="text-xs text-muted-foreground">Saving...</span>
         ) : dirty ? (
-          <span className="text-[11px] text-muted-foreground">Unsaved changes</span>
+          <span className="text-xs text-muted-foreground">Unsaved changes</span>
         ) : null}
         <Button size="sm" variant="outline" onClick={() => persist(answers)} disabled={saving}>
           <Save className="w-3.5 h-3.5 mr-1.5" /> Save answers

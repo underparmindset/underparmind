@@ -158,7 +158,7 @@ export default function LogRound() {
               {courses.map(c => <option key={c.id} value={c.name} />)}
             </datalist>
             {courses.some(c => c.name.toLowerCase() === courseName.toLowerCase()) && (
-              <button onClick={() => loadCourse(courseName)} className="text-xs text-primary font-medium hover:underline">
+              <button onClick={() => loadCourse(courseName)} className="text-xs text-primary font-semibold underline underline-offset-4">
                 Load saved pars
               </button>
             )}

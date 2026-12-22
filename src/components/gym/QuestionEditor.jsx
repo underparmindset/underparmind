@@ -70,7 +70,7 @@ export default function QuestionEditor({ questions = [], onChange }) {
       {questions.map((q, qi) => (
         <div key={qi} className="rounded-lg border border-border bg-background/40 p-3 space-y-2">
           <div className="flex items-start gap-2">
-            <span className="text-xs font-bold text-accent mt-2.5 shrink-0">{qi + 1}.</span>
+            <span className="text-xs font-bold text-gold mt-2.5 shrink-0">{qi + 1}.</span>
             <Input
               value={q.prompt}
               onChange={(e) => update(qi, { prompt: e.target.value })}
@@ -89,7 +89,7 @@ export default function QuestionEditor({ questions = [], onChange }) {
 
           {q.type === "choice" ? (
             <div className="pl-6 space-y-1.5">
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Tap the circle to mark the correct answer. Leave all unmarked for a reflection question.
               </p>
               {(q.options || []).map((opt, oi) => (
@@ -100,8 +100,8 @@ export default function QuestionEditor({ questions = [], onChange }) {
                     className={cn(
                       "w-5 h-5 rounded-full border shrink-0 flex items-center justify-center transition-colors",
                       q.correct_index === oi
-                        ? "border-green-500 bg-green-500/20 text-green-500"
-                        : "border-border text-transparent hover:border-green-500/50"
+                        ? "border-green-600 bg-green-500/20 text-green-700"
+                        : "border-border text-transparent hover:border-green-600/50"
                     )}
                     title="Mark as correct answer"
                   >
@@ -133,7 +133,7 @@ export default function QuestionEditor({ questions = [], onChange }) {
               </Button>
             </div>
           ) : (
-            <p className="pl-6 text-[11px] text-muted-foreground">
+            <p className="pl-6 text-xs text-muted-foreground">
               Players get a text box to write their answer.
             </p>
           )}

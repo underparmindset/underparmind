@@ -78,16 +78,16 @@ export default function Roster() {
 
                 <div className="grid grid-cols-3 gap-3 mt-4">
                   <div className="bg-muted/50 rounded-lg p-2 text-center">
-                    <p className="text-[10px] uppercase font-semibold text-muted-foreground">Rounds</p>
+                    <p className="text-xs uppercase font-semibold text-muted-foreground">Rounds</p>
                     <p className="font-bold text-lg">{player.rounds}</p>
                   </div>
                   <div className="bg-muted/50 rounded-lg p-2 text-center">
-                    <p className="text-[10px] uppercase font-semibold text-muted-foreground">Avg Score</p>
+                    <p className="text-xs uppercase font-semibold text-muted-foreground">Avg Score</p>
                     <p className="font-bold text-lg">{player.avgScore ?? "—"}</p>
                   </div>
                   <div className="bg-muted/50 rounded-lg p-2 text-center">
-                    <p className="text-[10px] uppercase font-semibold text-muted-foreground">Streak</p>
-                    <p className={cn("font-bold text-lg", player.streak > 0 && "text-accent")}>
+                    <p className="text-xs uppercase font-semibold text-muted-foreground">Streak</p>
+                    <p className={cn("font-bold text-lg", player.streak > 0 && "text-gold")}>
                       🔥 {player.streak}
                     </p>
                   </div>

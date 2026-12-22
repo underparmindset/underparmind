@@ -19,7 +19,7 @@ export default function LiveSummary({ holes }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       <div className="bg-card rounded-xl border border-border p-3 text-center">
-        <p className="text-[10px] uppercase font-semibold text-muted-foreground">Score</p>
+        <p className="text-xs uppercase font-semibold text-muted-foreground">Score</p>
         <p className="text-2xl font-display font-bold">{totalScore || "—"}</p>
         {totalScore > 0 && (
           <p className={cn("text-sm font-semibold", diff > 0 ? "text-destructive" : diff < 0 ? "text-primary" : "text-muted-foreground")}>
@@ -28,17 +28,17 @@ export default function LiveSummary({ holes }) {
         )}
       </div>
       <div className="bg-card rounded-xl border border-border p-3 text-center">
-        <p className="text-[10px] uppercase font-semibold text-muted-foreground">GIR</p>
+        <p className="text-xs uppercase font-semibold text-muted-foreground">GIR</p>
         <p className="text-2xl font-display font-bold">{girCount}</p>
         <p className="text-xs text-muted-foreground">{girRate}% rate</p>
       </div>
       <div className="bg-card rounded-xl border border-border p-3 text-center">
-        <p className="text-[10px] uppercase font-semibold text-muted-foreground">Fairways</p>
+        <p className="text-xs uppercase font-semibold text-muted-foreground">Fairways</p>
         <p className="text-2xl font-display font-bold">{firCount}</p>
         <p className="text-xs text-muted-foreground">{firRate}% rate</p>
       </div>
       <div className="bg-card rounded-xl border border-border p-3 text-center">
-        <p className="text-[10px] uppercase font-semibold text-muted-foreground">Putts</p>
+        <p className="text-xs uppercase font-semibold text-muted-foreground">Putts</p>
         <p className="text-2xl font-display font-bold">{totalPutts || "—"}</p>
         {totalPutts > 0 && <p className="text-xs text-muted-foreground">{puttLabel}</p>}
       </div>

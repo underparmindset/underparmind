@@ -164,7 +164,7 @@ export default function InviteCoachParent() {
                     <button
                       type="button"
                       onClick={() => setRemoving(conn)}
-                      className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                      className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                       aria-label={`Remove ${conn.invited_email}`}
                       title="Remove"
                     >

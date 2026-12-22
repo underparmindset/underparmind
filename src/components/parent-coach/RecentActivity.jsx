@@ -65,15 +65,15 @@ export default function RecentActivity({ playerData }) {
             <li key={i} className="flex items-center gap-3 py-2.5">
               <span className={cn(
                 "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0",
-                e.tone === "gold" ? "bg-accent/15 text-accent" : "bg-primary/10 text-primary"
+                e.tone === "gold" ? "bg-accent/15 text-gold" : "bg-primary/10 text-primary"
               )}>
                 <e.icon className="w-4 h-4" />
               </span>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{e.text}</p>
-                <p className="text-[11px] text-muted-foreground">{e.label}</p>
+                <p className="text-xs text-muted-foreground">{e.label}</p>
               </div>
-              <span className="text-[11px] text-muted-foreground flex-shrink-0">
+              <span className="text-xs text-muted-foreground flex-shrink-0">
                 {formatDistanceToNow(new Date(e.date), { addSuffix: true })}
               </span>
             </li>

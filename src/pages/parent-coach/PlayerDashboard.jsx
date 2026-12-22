@@ -90,7 +90,7 @@ export default function PlayerDashboard() {
   if (!player) {
     return (
       <div className="space-y-4">
-        <Link to="/roster" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+        <Link to="/roster" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to roster
         </Link>
         <p className="text-muted-foreground">Player not found or you don't have access.</p>
@@ -101,7 +101,7 @@ export default function PlayerDashboard() {
   return (
     <div className="space-y-6">
       {/* Back */}
-      <Link to="/roster" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
+      <Link to="/roster" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to roster
       </Link>
 
@@ -120,7 +120,7 @@ export default function PlayerDashboard() {
               </span>
             )}
             <span className="text-sm text-muted-foreground flex items-center gap-1">
-              <Flame className="w-3.5 h-3.5 text-accent" /> {focusStreak}-day streak
+              <Flame className="w-3.5 h-3.5 text-gold" /> {focusStreak}-day streak
             </span>
             <span className={cn(
               "text-xs px-2 py-0.5 rounded-full font-medium",
@@ -133,10 +133,10 @@ export default function PlayerDashboard() {
         <div className="flex flex-wrap gap-1.5">
           {badges.map((b, i) => (
             <span key={i} className={cn(
-              "px-2.5 py-0.5 rounded-full text-[11px] font-bold",
-              b.color === "green" && "bg-primary/10 text-primary",
-              b.color === "gold" && "bg-accent/15 text-accent",
-              b.color === "blue" && "bg-blue-100 text-blue-700"
+              "px-2.5 py-0.5 rounded-full text-xs font-bold",
+              b.color === "green" && "bg-success/10 text-success",
+              b.color === "gold" && "bg-accent/15 text-gold",
+              b.color === "blue" && "bg-blue-100 text-blue-800"
             )}>{b.label}</span>
           ))}
         </div>
@@ -151,7 +151,7 @@ export default function PlayerDashboard() {
           { label: "Avg Putts", value: avgPutts, icon: PenLine },
         ].map(({ label, value, icon: Icon }) => (
           <div key={label} className="bg-card rounded-xl border border-border p-4 flex flex-col gap-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
             <span className="text-2xl font-display font-bold">{value}</span>
           </div>
         ))}
@@ -201,7 +201,7 @@ export default function PlayerDashboard() {
               <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid hsl(var(--border))" }} />
               <Bar dataKey="value" radius={[0, 6, 6, 0]}>
                 {mentalBarData.map((_, i) => (
-                  <Cell key={i} fill={i === 0 ? "hsl(var(--primary))" : "hsl(var(--accent))"} />
+                  <Cell key={i} fill={i === 0 ? "hsl(var(--chart-1))" : "hsl(var(--chart-2))"} />
                 ))}
               </Bar>
             </BarChart>
@@ -214,7 +214,7 @@ export default function PlayerDashboard() {
         <h2 className="font-display font-bold text-lg mb-3">Coach's Insights</h2>
         {rounds.length < 3 ? (
           <div className="bg-card rounded-xl border border-border p-6 flex items-center gap-3">
-            <Lock className="w-5 h-5 text-muted-foreground/40 flex-shrink-0" />
+            <Lock className="w-5 h-5 text-muted-foreground flex-shrink-0" />
             <p className="text-sm text-muted-foreground">Player needs 3+ rounds to unlock insights ({rounds.length}/3)</p>
           </div>
         ) : insights.length > 0 ? (
@@ -240,7 +240,7 @@ export default function PlayerDashboard() {
                 <div key={g.id} className="bg-card rounded-xl border border-border p-3">
                   <p className="text-sm font-medium">{g.goal_text}</p>
                   {g.measure && <p className="text-xs text-muted-foreground mt-0.5">📏 {g.measure}</p>}
-                  <span className="text-[10px] font-bold uppercase text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full mt-1 inline-block">{g.horizon}</span>
+                  <span className="text-xs font-bold uppercase text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full mt-1 inline-block">{g.horizon}</span>
                 </div>
               ))}
             </div>
@@ -298,24 +298,24 @@ export default function PlayerDashboard() {
                     ? Math.round(((r.calm_rating + r.reset_rating + r.focus6_rating) / 30) * 100 * 0.6 + (r.routine_pct || 0) * 0.4)
                     : null;
                   return (
-                    <tr key={r.id} className={cn(i % 2 === 0 ? "bg-background" : "bg-muted/30")}>
+                    <tr key={r.id} className={cn(i % 2 === 0 ? "bg-card" : "bg-muted/40")}>
                       <td className="px-4 py-2.5">{format(new Date(r.date), "MMM d")}</td>
                       <td className="px-4 py-2.5 font-medium">{r.course_name}</td>
                       <td className="px-4 py-2.5">
                         <span className={cn(
-                          "px-2 py-0.5 rounded-full text-[10px] font-bold uppercase",
-                          (r.round_type === "Tournament" || r.round_type === "Qualifier") ? "bg-accent/15 text-accent" : "bg-muted text-muted-foreground"
+                          "px-2 py-0.5 rounded-full text-xs font-bold uppercase",
+                          (r.round_type === "Tournament" || r.round_type === "Qualifier") ? "bg-accent/15 text-gold" : "bg-muted text-muted-foreground"
                         )}>{r.round_type}</span>
                       </td>
                       <td className="text-center px-4 py-2.5 font-bold">{r.total_score}</td>
                       <td className={cn("text-center px-4 py-2.5 font-semibold",
-                        diff < 0 ? "text-primary" : diff > 0 ? "text-destructive" : "text-muted-foreground"
+                        diff < 0 ? "text-success" : diff > 0 ? "text-destructive" : "text-muted-foreground"
                       )}>{diff > 0 ? `+${diff}` : diff}</td>
                       <td className="text-center px-4 py-2.5">{r.gir_count ?? "—"}</td>
                       <td className="text-center px-4 py-2.5">{r.total_putts ?? "—"}</td>
                       <td className="text-center px-4 py-2.5">
                         {mpsR != null ? (
-                          <span className={cn("font-bold text-xs", mpsR >= 60 ? "text-primary" : "text-accent")}>{mpsR}</span>
+                          <span className={cn("font-bold text-xs", mpsR >= 60 ? "text-success" : "text-gold")}>{mpsR}</span>
                         ) : "—"}
                       </td>
                     </tr>
@@ -337,7 +337,7 @@ export default function PlayerDashboard() {
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-semibold text-primary">{format(new Date(entry.entry_date), "MMM d, yyyy")}</span>
                 </div>
-                {entry.prompt && <p className="text-[11px] text-accent font-medium mb-1 italic">{entry.prompt}</p>}
+                {entry.prompt && <p className="text-xs text-gold font-medium mb-1 italic">{entry.prompt}</p>}
                 <p className="text-sm text-muted-foreground leading-relaxed">{entry.entry_text}</p>
               </div>
             ))}

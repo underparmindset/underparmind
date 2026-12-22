@@ -19,8 +19,8 @@ function answerFor(record, prefixes) {
 function ReportField({ label, value }) {
   return (
     <div className="min-w-0">
-      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className={cn("text-sm leading-snug", value ? "text-foreground" : "text-muted-foreground/60")}>
+      <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className={cn("text-sm leading-snug", value ? "text-foreground" : "text-muted-foreground")}>
         {value || "—"}
       </p>
     </div>
@@ -103,19 +103,19 @@ export default function BlockReportCard({ weekNum = 8, label = "Block 2", module
               className="rounded-lg border border-border bg-muted/20 p-3 grid gap-3 md:grid-cols-[140px_1fr_1fr_100px] md:items-start"
             >
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-secondary/20 text-secondary flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-secondary/20 text-success flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold leading-tight">{dayInfo.category}</p>
-                  <p className="text-[10px] uppercase text-muted-foreground">{dayInfo.label}</p>
+                  <p className="text-xs uppercase text-muted-foreground">{dayInfo.label}</p>
                 </div>
               </div>
               <ReportField label="Predicted" value={predicted} />
               <ReportField label="Result" value={result} />
               <span
                 className={cn(
-                  "text-[10px] font-semibold px-2 py-1 rounded-full h-fit w-fit",
+                  "text-xs font-semibold px-2 py-1 rounded-full h-fit w-fit",
                   done
                     ? "bg-primary/15 text-primary"
                     : "bg-muted text-muted-foreground"
@@ -144,7 +144,7 @@ export default function BlockReportCard({ weekNum = 8, label = "Block 2", module
                 "text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors disabled:opacity-60",
                 focus === pillar
                   ? "bg-accent text-accent-foreground border-accent"
-                  : "bg-transparent border-border text-muted-foreground hover:border-accent hover:text-accent"
+                  : "bg-transparent border-border text-muted-foreground hover:border-accent hover:text-gold"
               )}
             >
               {pillar}

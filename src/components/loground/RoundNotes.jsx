@@ -41,7 +41,7 @@ export default function RoundNotes({ value, onChange }) {
           rows={2}
           placeholder="e.g. 7-iron to 10 feet on 14 after a bad drive"
         />
-        <p className="text-[11px] text-muted-foreground text-right">
+        <p className="text-xs text-muted-foreground text-right">
           {value.best_shot.length}/140
         </p>
       </div>
@@ -69,7 +69,7 @@ export default function RoundNotes({ value, onChange }) {
             type="button"
             onClick={() => set("turning_point_dir", value.turning_point_dir === "better" ? "" : "better")}
             className={cn(
-              "px-3 py-2 rounded-lg text-sm font-medium border transition-colors flex items-center gap-1.5",
+              "min-h-11 px-4 py-2 rounded-lg text-sm font-semibold border transition-colors flex items-center gap-1.5",
               value.turning_point_dir === "better"
                 ? "bg-primary text-primary-foreground border-primary"
                 : "border-border hover:bg-muted"
@@ -81,7 +81,7 @@ export default function RoundNotes({ value, onChange }) {
             type="button"
             onClick={() => set("turning_point_dir", value.turning_point_dir === "worse" ? "" : "worse")}
             className={cn(
-              "px-3 py-2 rounded-lg text-sm font-medium border transition-colors flex items-center gap-1.5",
+              "min-h-11 px-4 py-2 rounded-lg text-sm font-semibold border transition-colors flex items-center gap-1.5",
               value.turning_point_dir === "worse"
                 ? "bg-destructive text-destructive-foreground border-destructive"
                 : "border-border hover:bg-muted"
@@ -103,7 +103,7 @@ export default function RoundNotes({ value, onChange }) {
         <div className="space-y-2">
           {value.facts.map((fact, i) => (
             <div key={i} className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-[11px] font-bold flex items-center justify-center shrink-0">
+              <span className="w-5 h-5 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center shrink-0">
                 {i + 1}
               </span>
               <Input

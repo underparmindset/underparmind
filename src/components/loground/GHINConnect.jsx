@@ -9,7 +9,7 @@ export default function GHINConnect() {
           <Link2 className="w-5 h-5 text-primary" />
           <h2 className="font-display font-bold text-lg">GHIN Integration</h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent/10 text-gold text-xs font-semibold">
           <Clock className="w-3 h-3" /> Coming Soon
         </span>
       </div>
@@ -39,7 +39,7 @@ export default function GHINConnect() {
             href="https://www.ghin.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary hover:underline inline-flex items-center gap-0.5"
+            className="text-primary font-semibold underline underline-offset-4 inline-flex min-h-11 items-center gap-0.5"
           >
             Learn more <ExternalLink className="w-3 h-3" />
           </a>

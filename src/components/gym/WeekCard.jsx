@@ -21,7 +21,7 @@ export default function WeekCard({
   // Locked — previous week not yet complete
   if (!unlocked) {
     return (
-      <div className="bg-card rounded-xl border border-border p-4 flex items-center gap-3 opacity-60">
+      <div className="bg-muted/50 rounded-xl border border-dashed border-input p-4 flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center shrink-0">
           <Lock className="w-5 h-5 text-muted-foreground" />
         </div>
@@ -38,7 +38,7 @@ export default function WeekCard({
     return (
       <div className="bg-card rounded-xl border border-dashed border-border p-4 flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-muted/50 flex items-center justify-center shrink-0">
-          <Lock className="w-5 h-5 text-muted-foreground/50" />
+          <Lock className="w-5 h-5 text-muted-foreground" />
         </div>
         <div>
           <p className="font-display font-bold text-sm">Week {weekNum}</p>
@@ -74,13 +74,13 @@ export default function WeekCard({
               const phaseInfo = getPhaseForWeek(weekNum);
               if (!phaseInfo) return null;
               return (
-                <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-primary/10 text-primary">
+                <span className="px-1.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">
                   {phaseInfo.roman}
                 </span>
               );
             })()}
             {isAssessmentWeek(weekNum) && (
-              <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-accent/15 text-accent">
+              <span className="px-1.5 py-0.5 rounded-full text-xs font-bold bg-accent/15 text-gold">
                 Assessment
               </span>
             )}

@@ -231,7 +231,7 @@ export default function GymEditor() {
               <select
                 value={form.week_number}
                 onChange={(e) => setForm((f) => ({ ...f, week_number: Number(e.target.value) }))}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {Array.from({ length: TOTAL_WEEKS }, (_, i) => i + 1).map((w) => (
                   <option key={w} value={w}>
@@ -253,7 +253,7 @@ export default function GymEditor() {
                     category: dayInfo?.category || f.category,
                   }));
                 }}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className="flex h-9 w-full rounded-md border border-input bg-card px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {DAY_SCHEDULE.map((d) => (
                   <option key={d.day} value={d.day}>
@@ -276,7 +276,7 @@ export default function GymEditor() {
               );
             })()}
             {isAssessmentWeek(form.week_number) && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-accent">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-accent/15 text-gold">
                 Assessment Week
               </span>
             )}
@@ -368,7 +368,7 @@ export default function GymEditor() {
                   <select
                     value={link.platform}
                     onChange={(e) => updateSocialLink(i, "platform", e.target.value)}
-                    className="flex h-9 w-32 shrink-0 rounded-md border border-input bg-transparent px-2 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    className="flex h-9 w-32 shrink-0 rounded-md border border-input bg-card px-2 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {SOCIAL_PLATFORMS.map((p) => (
                       <option key={p} value={p}>
@@ -429,7 +429,7 @@ export default function GymEditor() {
               className={cn(
                 "flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium transition-colors",
                 form.is_featured
-                  ? "bg-accent/15 border-accent/50 text-accent"
+                  ? "bg-accent/15 border-accent/50 text-gold"
                   : "border-border text-muted-foreground hover:border-accent/50"
               )}
             >
@@ -487,13 +487,13 @@ export default function GymEditor() {
                         const phaseInfo = getPhaseForWeek(weekNum);
                         if (!phaseInfo) return null;
                         return (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">
                             {phaseInfo.roman}
                           </span>
                         );
                       })()}
                       {isAssessmentWeek(weekNum) && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent/15 text-accent">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-accent/15 text-gold">
                           Assessment
                         </span>
                       )}
@@ -535,7 +535,7 @@ export default function GymEditor() {
                           <p className="text-sm font-medium text-muted-foreground">
                             Day {dayInfo.day} — {dayInfo.label}
                           </p>
-                          <p className="text-xs text-muted-foreground/70">{dayInfo.category}</p>
+                          <p className="text-xs text-muted-foreground">{dayInfo.category}</p>
                         </div>
                       </button>
                     );

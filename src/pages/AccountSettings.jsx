@@ -96,7 +96,8 @@ export default function AccountSettings() {
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 -ml-2 text-primary-foreground/80 hover:text-primary-foreground"
+            aria-label="Back"
+            className="flex h-11 w-11 -ml-2 items-center justify-center text-primary-foreground/80 hover:text-primary-foreground"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>

@@ -6,41 +6,41 @@
 
 @layer base {
   :root {
-    /* Background: #35524A Dark Slate Gray */
-    --background: 163 21% 26%;
-    /* Foreground: #FBF1CA Warm off-white (body text) */
-    --foreground: 48 86% 89%;
-    /* Heading Foreground: #F8E295 Light gold (headings) */
-    --heading-foreground: 47 88% 78%;
-    /* Card: #7A8D88 Slightly lighter slate */
-    --card: 164 8% 52%;
+    /* Page: #F3F6F4 pale green-grey */
+    --background: 140 14% 96%;
+    /* Body text and headings: #1C2541 Space Indigo */
+    --foreground: 225 40% 18%;
+    --heading-foreground: 225 40% 18%;
+    --card: 0 0% 100%;
     --card-foreground: 225 40% 18%;
-    --popover: 164 8% 52%;
+    --popover: 0 0% 100%;
     --popover-foreground: 225 40% 18%;
     /* Primary: #1C2541 Space Indigo */
     --primary: 225 40% 18%;
     --primary-foreground: 0 0% 100%;
-    /* Secondary: #77CAC4 Tropical Teal */
+    /* Secondary: #77CAC4 Tropical Teal (fills only; too light for text) */
     --secondary: 176 44% 63%;
-    --secondary-foreground: 163 21% 26%;
-    /* Muted: #BCC6C3 Mid slate */
-    --muted: 163 10% 38%;
-    --muted-foreground: 48 55% 80%;
-    /* Accent: #F4D35E Royal Gold */
+    --secondary-foreground: 225 40% 18%;
+    --muted: 150 16% 92%;
+    --muted-foreground: 207 13% 35%;
+    /* Accent: #F4D35E Royal Gold (fills, or text on navy) */
     --accent: 47 87% 66%;
-    --accent-foreground: 163 21% 26%;
-    --destructive: 8 60% 50%;
+    --accent-foreground: 225 40% 18%;
+    /* Gold and green dark enough to read as text on light surfaces */
+    --gold: 40 100% 24%;
+    --success: 158 55% 25%;
+    --destructive: 3 71% 41%;
     --destructive-foreground: 0 0% 100%;
-    /* Border / Input / Ring: #7A8D88 */
-    --border: 164 8% 52%;
-    --input: 164 8% 52%;
-    --ring: 47 87% 66%;
+    /* Border: quiet dividers. Input: control edges, 3:1 on white */
+    --border: 150 10% 84%;
+    --input: 164 8% 50%;
+    --ring: 175 60% 28%;
     --chart-1: 225 40% 18%;
-    --chart-2: 47 87% 66%;
-    --chart-3: 8 60% 50%;
-    --chart-4: 176 44% 63%;
-    --chart-5: 280 50% 55%;
-    --radius: 0.875rem;
+    --chart-2: 175 60% 32%;
+    --chart-3: 3 71% 41%;
+    --chart-4: 40 90% 38%;
+    --chart-5: 280 50% 45%;
+    --radius: 0.75rem;
     --font-heading: 'Arimo', ui-sans-serif, system-ui, sans-serif;
     --font-body: 'Lato', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Arimo', ui-sans-serif, system-ui, sans-serif;
@@ -50,52 +50,14 @@
     /* Sidebar: #35524A Dark Slate Gray */
     --sidebar-background: 163 21% 26%;
     --sidebar-foreground: 0 0% 100%;
-    /* Sidebar Primary: #30AEA5 Tropical Teal */
-    --sidebar-primary: 176 57% 44%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 47 87% 66%;
+    --sidebar-primary-foreground: 225 40% 18%;
     --sidebar-accent: 47 87% 66%;
-    --sidebar-accent-foreground: 163 21% 26%;
-    --sidebar-border: 164 8% 52%;
-    --sidebar-ring: 47 87% 66%;
-  }
-
-  .dark {
-    --background: 163 21% 26%;
-    --foreground: 48 86% 89%;
-    --heading-foreground: 47 88% 78%;
-    --card: 164 8% 52%;
-    --card-foreground: 225 40% 18%;
-    --popover: 164 8% 52%;
-    --popover-foreground: 225 40% 18%;
-    --primary: 225 40% 18%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 176 44% 63%;
-    --secondary-foreground: 163 21% 26%;
-    --muted: 163 10% 38%;
-    --muted-foreground: 48 55% 80%;
-    --accent: 47 87% 66%;
-    --accent-foreground: 163 21% 26%;
-    --destructive: 8 60% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 164 8% 52%;
-    --input: 164 8% 52%;
-    --ring: 47 87% 66%;
-    --chart-1: 225 40% 18%;
-    --chart-2: 47 87% 66%;
-    --chart-3: 8 60% 50%;
-    --chart-4: 176 44% 63%;
-    --chart-5: 280 50% 55%;
-    --sidebar-background: 163 21% 26%;
-    --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 176 57% 44%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 47 87% 66%;
-    --sidebar-accent-foreground: 163 21% 26%;
+    --sidebar-accent-foreground: 225 40% 18%;
     --sidebar-border: 164 8% 52%;
     --sidebar-ring: 47 87% 66%;
   }
 }
-
 
 
 @layer base {
@@ -112,7 +74,7 @@
   }
 }
 
-/* ── Rich Text Editor (react-quill) dark theme ── */
+/* ── Rich Text Editor (react-quill) theme ── */
 .rich-text-editor .ql-toolbar.ql-snow {
   border: 1px solid hsl(var(--border));
   border-radius: 0.5rem 0.5rem 0 0;
@@ -123,14 +85,14 @@
   border: 1px solid hsl(var(--border));
   border-top: none;
   border-radius: 0 0 0.5rem 0.5rem;
-  background: hsl(var(--background));
+  background: hsl(var(--card));
   min-height: 280px;
   font-family: var(--font-body);
 }
 
 .rich-text-editor .ql-editor {
   color: hsl(var(--foreground));
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -159,7 +121,7 @@
 }
 
 .rich-text-editor .ql-snow .ql-picker-item:hover {
-  color: hsl(var(--accent));
+  color: hsl(var(--gold));
 }
 
 .rich-text-editor .ql-snow .ql-tooltip {
@@ -167,7 +129,7 @@
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--border));
   border-radius: 0.375rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(28, 37, 65, 0.15);
 }
 
 .rich-text-editor .ql-snow .ql-tooltip input[type="text"] {
@@ -248,7 +210,7 @@
 }
 
 .content-rendered a {
-  color: hsl(var(--accent));
+  color: hsl(var(--gold));
   text-decoration: underline;
 }
 

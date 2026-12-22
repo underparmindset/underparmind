@@ -231,7 +231,7 @@ export default function DailyFocus() {
       <div>
         <h1 className="text-2xl md:text-3xl font-display font-bold">Win The Day</h1>
         <p className="text-muted-foreground text-sm mt-1 flex items-center gap-2">
-          <Flame className="w-4 h-4 text-accent" /> {focusStreak}-day streak
+          <Flame className="w-4 h-4 text-gold" /> {focusStreak}-day streak
         </p>
       </div>
 
@@ -258,7 +258,8 @@ export default function DailyFocus() {
             {!isSubmitted && affirmations.length > 1 &&
           <button
             onClick={() => removeAffirmation(i)}
-            className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0">
+            aria-label={`Remove affirmation ${i + 1}`}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors flex-shrink-0">
             
                 <X className="w-4 h-4" />
               </button>
@@ -266,7 +267,7 @@ export default function DailyFocus() {
           </div>
         )}
         {filledAffirmations.length >= 3 && (
-          <p className="text-xs text-primary/70 font-medium flex items-center gap-1 pt-1">
+          <p className="text-xs text-primary font-medium flex items-center gap-1 pt-1">
             <Flame className="w-3 h-3" /> +1 mental credit for your affirmations today
           </p>
         )}
@@ -276,7 +277,7 @@ export default function DailyFocus() {
             key={q}
             onClick={() => quickFill(q)}
             disabled={isSubmitted}
-            className="px-3 py-1.5 rounded-full bg-muted text-xs font-medium text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors disabled:opacity-50">
+            className="min-h-11 md:min-h-9 px-3.5 py-1.5 rounded-full bg-muted text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors disabled:opacity-50">
             
               <Sparkles className="w-3 h-3 inline mr-1" />{q}
             </button>
@@ -308,7 +309,8 @@ export default function DailyFocus() {
             {!isSubmitted &&
           <button
             onClick={() => deleteTask(task.id)}
-            className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0">
+            aria-label={`Remove priority ${i + 1}`}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors flex-shrink-0">
             
                 <X className="w-4 h-4" />
               </button>
@@ -316,7 +318,7 @@ export default function DailyFocus() {
           </div>
         )}
         {tasks.length >= 3 &&
-        <p className="text-xs text-primary/70 font-medium flex items-center gap-1 pt-1">
+        <p className="text-xs text-primary font-medium flex items-center gap-1 pt-1">
             <Flame className="w-3 h-3" /> +1 mental credit for setting your priorities today
           </p>
         }
@@ -334,7 +336,7 @@ export default function DailyFocus() {
         </div>
         {gratitude.map((g, i) =>
         <div key={i} className="flex items-center gap-3">
-            <span className="w-7 h-7 rounded-full bg-accent/10 text-accent font-bold text-sm flex items-center justify-center flex-shrink-0">{i + 1}</span>
+            <span className="w-7 h-7 rounded-full bg-accent/10 text-gold font-bold text-sm flex items-center justify-center flex-shrink-0">{i + 1}</span>
             <Input
             value={g}
             onChange={(e) => updateGratitude(i, e.target.value)}
@@ -345,7 +347,8 @@ export default function DailyFocus() {
             {!isSubmitted && gratitude.length > 1 &&
           <button
             onClick={() => removeGratitude(i)}
-            className="text-muted-foreground hover:text-destructive transition-colors flex-shrink-0">
+            aria-label={`Remove gratitude note ${i + 1}`}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors flex-shrink-0">
             
                 <X className="w-4 h-4" />
               </button>
@@ -353,7 +356,7 @@ export default function DailyFocus() {
           </div>
         )}
         {filledGratitude.length >= 3 && (
-          <p className="text-xs text-primary/70 font-medium flex items-center gap-1 pt-1">
+          <p className="text-xs text-primary font-medium flex items-center gap-1 pt-1">
             <Flame className="w-3 h-3" /> +1 mental credit for your gratitude today
           </p>
         )}
@@ -369,7 +372,7 @@ export default function DailyFocus() {
           rows={3}
           disabled={isSubmitted} />
         {whyWin.trim() && (
-          <p className="text-xs text-primary/70 font-medium flex items-center gap-1 pt-1">
+          <p className="text-xs text-primary font-medium flex items-center gap-1 pt-1">
             <Flame className="w-3 h-3" /> +1 mental credit for defining your win today
           </p>
         )}
@@ -393,7 +396,7 @@ export default function DailyFocus() {
         <div className="p-5 border-b border-border flex items-center justify-between">
           <button
             onClick={() => setWeekOffset((w) => w - 1)}
-            className="p-1 rounded-lg hover:bg-muted transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors"
             aria-label="Previous week"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -404,7 +407,7 @@ export default function DailyFocus() {
           <button
             onClick={() => setWeekOffset((w) => Math.min(0, w + 1))}
             disabled={weekOffset >= 0}
-            className="p-1 rounded-lg hover:bg-muted transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             aria-label="Next week"
           >
             <ChevronRight className="w-5 h-5" />
@@ -427,14 +430,14 @@ export default function DailyFocus() {
                   !hasReport && "cursor-default"
                 )}
               >
-                <p className="text-[10px] font-semibold uppercase text-muted-foreground">{d.dayLabel}</p>
+                <p className="text-xs font-semibold uppercase text-muted-foreground">{d.dayLabel}</p>
                 <div className={cn(
                   "w-6 h-6 rounded-full mx-auto mt-1.5 flex items-center justify-center",
                   isDone ? "bg-primary" : hasReport ? "bg-accent/20" : "bg-muted"
                 )}>
                   {isDone && <Check className="w-3 h-3 text-primary-foreground" />}
                 </div>
-                <p className="text-[9px] mt-1 text-muted-foreground">
+                <p className="text-xs mt-1 text-muted-foreground">
                   {isDone ? "Won" : hasReport ? "Showed up" : "—"}
                 </p>
               </button>

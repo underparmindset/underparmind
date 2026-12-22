@@ -3,9 +3,9 @@ import { StickyNote, Star, ArrowLeftRight, ListChecks, Lightbulb, FileText } fro
 function Section({ icon: Icon, label, children }) {
   return (
     <div className="flex gap-3">
-      <Icon className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+      <Icon className="w-4 h-4 text-gold shrink-0 mt-0.5" />
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
         <div className="text-sm mt-1 leading-relaxed">{children}</div>
       </div>
     </div>
@@ -22,7 +22,7 @@ export default function RoundNotesView({ round }) {
   return (
     <div className="bg-card rounded-xl border border-border p-5 space-y-4">
       <h2 className="font-display font-bold text-lg flex items-center gap-2">
-        <StickyNote className="w-5 h-5 text-accent" /> Round Notes
+        <StickyNote className="w-5 h-5 text-gold" /> Round Notes
       </h2>
 
       {!hasAnything ? (
@@ -72,7 +72,7 @@ export default function RoundNotesView({ round }) {
           )}
 
           {round.no_insults && (
-            <p className="text-[11px] text-muted-foreground pt-1 border-t border-border">
+            <p className="text-xs text-muted-foreground pt-1 border-t border-border">
               ✓ Confirmed: facts only, no insults
             </p>
           )}

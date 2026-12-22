@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
+import { Mail, Lock, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 import AppleIcon from "@/components/AppleIcon";
@@ -42,13 +42,12 @@ export default function Login() {
 
   return (
     <AuthLayout
-      icon={LogIn}
       title="Welcome back"
       subtitle="Log in to your account"
       footer={
         <>
           Don't have an account?{" "}
-          <Link to="/register" className="text-primary font-medium hover:underline">
+          <Link to="/register" className="text-primary font-semibold underline underline-offset-4">
             Create one
           </Link>
         </>
@@ -109,7 +108,7 @@ export default function Login() {
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <Link to="/forgot-password" className="text-xs text-primary hover:underline">
+            <Link to="/forgot-password" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">
               Forgot password?
             </Link>
           </div>
@@ -140,9 +139,9 @@ export default function Login() {
       </form>
       <p className="text-center text-xs text-muted-foreground mt-4">
         By logging in, you agree to our{" "}
-        <Link to="/terms" className="text-primary font-medium hover:underline">Terms</Link>
+        <Link to="/terms" className="text-primary font-semibold underline underline-offset-4">Terms</Link>
         {" "}and{" "}
-        <Link to="/privacy" className="text-primary font-medium hover:underline">Privacy Policy</Link>.
+        <Link to="/privacy" className="text-primary font-semibold underline underline-offset-4">Privacy Policy</Link>.
       </p>
     </AuthLayout>
   );

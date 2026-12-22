@@ -13,10 +13,10 @@ export default function PlayerWinTheDay({ reports }) {
   const totalSubmitted = submitted.length;
 
   return (
-    <div className="bg-card rounded-xl border border-border p-5">
+    <div className="min-w-0 bg-card rounded-xl border border-border p-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display font-bold text-lg flex items-center gap-2">
-          <Flame className="w-5 h-5 text-accent" /> Win The Day History
+          <Flame className="w-5 h-5 text-gold" /> Win The Day History
         </h2>
         <span className="text-sm font-semibold text-muted-foreground">
           {totalSubmitted} days won
@@ -48,7 +48,7 @@ export default function PlayerWinTheDay({ reports }) {
                     {r.why_win ? " · why-win ✓" : ""}
                   </p>
                 </div>
-                <Calendar className="w-4 h-4 text-muted-foreground/40 flex-shrink-0" />
+                <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
               </button>
             );
           })}

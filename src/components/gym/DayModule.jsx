@@ -27,7 +27,7 @@ export default function DayModule({
           <p className="text-sm font-medium text-muted-foreground">
             Day {dayInfo.day} · {dayInfo.label}
           </p>
-          <p className="text-xs text-muted-foreground/70">{dayInfo.category} — Content coming soon</p>
+          <p className="text-xs text-muted-foreground">{dayInfo.category} — Content coming soon</p>
         </div>
       </div>
     );
@@ -59,7 +59,7 @@ export default function DayModule({
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground hidden sm:inline">
+          <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground hidden sm:inline">
             {dayInfo.category}
           </span>
           {mod.video_url && !expanded && <PlayCircle className="w-4 h-4 text-primary" />}
