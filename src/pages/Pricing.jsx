@@ -62,7 +62,7 @@ export default function Pricing() {
   const [promoCode, setPromoCode] = useState("");
   const inIframe = window.self !== window.top;
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const checkoutPending = new URLSearchParams(window.location.search).get("checkout") === "pending";
 
   const handleCheckout = async (plan) => {
@@ -198,6 +198,13 @@ export default function Pricing() {
             {" "}and{" "}
             <Link to="/privacy" className="underline hover:text-primary-foreground/60">Privacy Policy</Link>.
           </p>
+          {isAuthenticated && (
+            <p className="text-primary-foreground/60 text-xs mt-4 flex items-center justify-center gap-3">
+              <Link to="/settings" className="underline hover:text-primary-foreground">Account settings</Link>
+              <Link to="/support" className="underline hover:text-primary-foreground">Support</Link>
+              <button type="button" onClick={() => logout()} className="underline hover:text-primary-foreground">Sign out</button>
+            </p>
+          )}
         </div>
       </div>
     </div>

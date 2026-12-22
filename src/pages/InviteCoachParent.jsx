@@ -1,10 +1,21 @@
 import { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { UserPlus, Mail, Loader2, CheckCircle2, Clock } from "lucide-react";
+import { UserPlus, Mail, Loader2, CheckCircle2, Clock, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/lib/AuthContext";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function InviteCoachParent() {
   const [email, setEmail] = useState("");
@@ -12,6 +23,9 @@ export default function InviteCoachParent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const { user } = useAuth();
+  const [removing, setRemoving] = useState(null); // connection pending confirmation
+  const [removingBusy, setRemovingBusy] = useState(false);
 
   const { data: connections = [], refetch } = useQuery({
     queryKey: ["playerConnections"],
@@ -33,6 +47,24 @@ export default function InviteCoachParent() {
       setError(err.response?.data?.error || "Failed to send invitation. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleRemove = async () => {
+    if (!removing) return;
+    setRemovingBusy(true);
+    try {
+      await base44.entities.PlayerConnection.delete(removing.id);
+      setError("");
+      setSuccess(`${removing.invited_email} no longer has access to your data.`);
+      setRemoving(null);
+      refetch();
+    } catch (err) {
+      setSuccess("");
+      setError(err.response?.data?.error || "Failed to remove. Please try again.");
+      setRemoving(null);
+    } finally {
+      setRemovingBusy(false);
     }
   };
 
@@ -121,17 +153,52 @@ export default function InviteCoachParent() {
                     <p className="text-xs text-muted-foreground capitalize">{conn.role}</p>
                   </div>
                 </div>
-                <span className={cn(
-                  "text-xs px-2.5 py-1 rounded-full font-medium",
-                  conn.status === "accepted" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
-                )}>
-                  {conn.status === "accepted" ? "Connected" : "Pending"}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={cn(
+                    "text-xs px-2.5 py-1 rounded-full font-medium",
+                    conn.status === "accepted" ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
+                  )}>
+                    {conn.status === "accepted" ? "Connected" : "Pending"}
+                  </span>
+                  {user && conn.player_id === user.id && (
+                    <button
+                      type="button"
+                      onClick={() => setRemoving(conn)}
+                      className="p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                      aria-label={`Remove ${conn.invited_email}`}
+                      title="Remove"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </div>
       )}
+
+      <AlertDialog open={!!removing} onOpenChange={(open) => !open && !removingBusy && setRemoving(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remove {removing?.role === "coach" ? "coach" : "parent"}?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {removing?.invited_email} will lose access to your dashboard, rounds, journal and
+              goals right away, and will stop getting updates about you. You can invite them again later.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={removingBusy}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => { e.preventDefault(); handleRemove(); }}
+              disabled={removingBusy}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {removingBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Remove"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

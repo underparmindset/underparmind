@@ -36,7 +36,15 @@
     },
     "onboarded": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Setup finished (set by completeProfile). Locked so user_type can't be chosen again.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "linked_player_ids": {
       "type": "array",
