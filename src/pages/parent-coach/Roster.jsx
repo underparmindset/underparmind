@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Users, ChevronRight, Activity } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { todayKey } from "@/lib/dates";
 
 export default function Roster() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -15,7 +16,7 @@ export default function Roster() {
   const { data: rosterData, isLoading } = useQuery({
     queryKey: ["rosterData"],
     queryFn: async () => {
-      const res = await base44.functions.invoke("getRosterData", {});
+      const res = await base44.functions.invoke("getRosterData", { today: todayKey() });
       return res.data;
     },
     enabled: !!currentUser && (currentUser.user_type === "coach" || currentUser.user_type === "parent"),

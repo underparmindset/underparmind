@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
+import { parseDay } from "@/lib/dates";
 import { ArrowLeft, Flag, MapPin, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ScorecardView from "@/components/rounds/ScorecardView";
@@ -87,7 +88,7 @@ export default function RoundDetail() {
             </h1>
             <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" />
-              {format(new Date(round.date), "EEEE, MMMM d, yyyy")} · {round.round_type}
+              {format(parseDay(round.date), "EEEE, MMMM d, yyyy")} · {round.round_type}
             </p>
           </div>
           <div className="text-right">

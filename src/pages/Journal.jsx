@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PenLine, Flame, Save } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { currentDayStreak, parseDay } from "@/lib/dates";
 import { getTodayPrompt } from "@/lib/calculations";
 import JournalSmartPrompt from "@/components/journal/JournalSmartPrompt";
 
@@ -40,26 +41,7 @@ export default function Journal() {
   };
 
   // Journal streak
-  const streak = (() => {
-    let count = 0;
-    const todayDate = new Date();
-    todayDate.setHours(0, 0, 0, 0);
-    const sorted = [...entries].sort((a, b) => new Date(b.entry_date) - new Date(a.entry_date));
-    for (let i = 0; i < sorted.length; i++) {
-      const expected = new Date(todayDate);
-      expected.setDate(expected.getDate() - i);
-      const entryDate = new Date(sorted[i].entry_date);
-      entryDate.setHours(0, 0, 0, 0);
-      if (entryDate.getTime() === expected.getTime()) count++;
-      else if (i === 0) {
-        const yesterday = new Date(todayDate);
-        yesterday.setDate(yesterday.getDate() - 1);
-        if (entryDate.getTime() === yesterday.getTime()) count++;
-        else break;
-      } else break;
-    }
-    return count;
-  })();
+  const streak = currentDayStreak(entries.map((e) => e.entry_date));
 
   const saveEntry = async () => {
     if (!text.trim()) return;
@@ -109,7 +91,7 @@ export default function Journal() {
             {entries.slice(0, 10).map((entry) => (
               <div key={entry.id} className="bg-card rounded-xl border border-border p-4">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-semibold text-primary">{format(new Date(entry.entry_date), "MMM d, yyyy")}</span>
+                  <span className="text-xs font-semibold text-primary">{format(parseDay(entry.entry_date), "MMM d, yyyy")}</span>
                   {editingId !== entry.id && (
                     <button onClick={() => startEdit(entry)} className="-my-2 -mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-muted transition-colors" title="Edit entry" aria-label="Edit entry">
                       <PenLine className="w-3.5 h-3.5 text-muted-foreground" />

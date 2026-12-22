@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { format } from "date-fns";
+import { parseDay } from "@/lib/dates";
 import { ChevronRight, StickyNote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -27,10 +28,10 @@ export default function RoundListItem({ round }) {
     >
       <div className="w-14 shrink-0 text-center">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">
-          {format(new Date(round.date), "MMM")}
+          {format(parseDay(round.date), "MMM")}
         </p>
         <p className="text-xl font-display font-bold leading-none">
-          {format(new Date(round.date), "d")}
+          {format(parseDay(round.date), "d")}
         </p>
       </div>
 

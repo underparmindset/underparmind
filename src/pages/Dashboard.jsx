@@ -15,6 +15,7 @@ import { calculateDayStreak, calculateWeeksCompleted, getEarnedBlockBadges, getE
 import BadgeGrid from "@/components/gym/BadgeGrid";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { parseDay } from "@/lib/dates";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -86,7 +87,7 @@ export default function Dashboard() {
   const filteredRounds = chartFilter === "All" ? rounds
     : chartFilter === "Tournament" ? tournamentRounds : practiceRounds;
   const chartData = [...filteredRounds].reverse().slice(-15).map(r => ({
-    date: format(new Date(r.date), "M/d"),
+    date: format(parseDay(r.date), "M/d"),
     score: r.total_score,
   }));
 
@@ -296,7 +297,7 @@ export default function Dashboard() {
                   const diff = (r.total_score || 0) - (r.total_par || 72);
                   return (
                     <tr key={r.id} className={cn(i % 2 === 0 ? "bg-card" : "bg-muted/40")}>
-                      <td className="px-4 py-2.5">{format(new Date(r.date), "MMM d")}</td>
+                      <td className="px-4 py-2.5">{format(parseDay(r.date), "MMM d")}</td>
                       <td className="px-4 py-2.5 font-medium">{r.course_name}</td>
                       <td className="px-4 py-2.5">
                         <span className={cn(

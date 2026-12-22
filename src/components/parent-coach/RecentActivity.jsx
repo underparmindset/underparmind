@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow, parseISO } from "date-fns";
 import { Dumbbell, Target, ClipboardCheck, BookOpen, Flag } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -49,9 +49,11 @@ export default function RecentActivity({ playerData }) {
     events.push({ date: r.date, icon: Flag, label: "Round logged", text: `${r.course_name} — ${r.total_score}`, tone: "primary" });
   });
 
+  // parseISO reads date-only values as the local day and keeps full timestamps exact.
   const recent = events
     .filter((e) => e.date)
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .map((e) => ({ ...e, date: parseISO(e.date) }))
+    .sort((a, b) => b.date - a.date)
     .slice(0, 8);
 
   return (
@@ -74,7 +76,7 @@ export default function RecentActivity({ playerData }) {
                 <p className="text-xs text-muted-foreground">{e.label}</p>
               </div>
               <span className="text-xs text-muted-foreground flex-shrink-0">
-                {formatDistanceToNow(new Date(e.date), { addSuffix: true })}
+                {formatDistanceToNow(e.date, { addSuffix: true })}
               </span>
             </li>
           ))}

@@ -1,3 +1,5 @@
+import { currentDayStreak } from "@/lib/dates";
+
 // Mental Performance Score: blends round-based mental ratings (50%),
 // Mental Gym module completions (25%), and Win The Day streak (25%).
 // When a data source is missing, its weight redistributes to the others.
@@ -47,39 +49,7 @@ export function calculateMPS(rounds, moduleProgress = [], focusReports = []) {
 
 // Focus streak
 export function calculateFocusStreak(reports) {
-  if (!reports || reports.length === 0) return 0;
-  const sorted = [...reports]
-    .filter(r => r.submitted)
-    .sort((a, b) => new Date(b.report_date) - new Date(a.report_date));
-
-  if (sorted.length === 0) return 0;
-
-  let streak = 0;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  for (let i = 0; i < sorted.length; i++) {
-    const expected = new Date(today);
-    expected.setDate(expected.getDate() - i);
-    const reportDate = new Date(sorted[i].report_date);
-    reportDate.setHours(0, 0, 0, 0);
-
-    if (reportDate.getTime() === expected.getTime()) {
-      streak++;
-    } else if (i === 0) {
-      // Today not submitted yet, check from yesterday
-      const yesterday = new Date(today);
-      yesterday.setDate(yesterday.getDate() - 1);
-      if (reportDate.getTime() === yesterday.getTime()) {
-        streak++;
-      } else {
-        break;
-      }
-    } else {
-      break;
-    }
-  }
-  return streak;
+  return currentDayStreak((reports || []).filter(r => r.submitted).map(r => r.report_date));
 }
 
 // Generate insights from rounds

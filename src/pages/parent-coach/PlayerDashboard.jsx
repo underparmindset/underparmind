@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Flag, Target, Activity, PenLine, Flame, Lock } from "lucide-react";
 import { format } from "date-fns";
+import { parseDay } from "@/lib/dates";
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
   BarChart, Bar, Cell,
@@ -56,7 +57,7 @@ export default function PlayerDashboard() {
     : "—";
 
   const chartData = [...rounds].reverse().slice(-15).map((r) => ({
-    date: format(new Date(r.date), "M/d"),
+    date: format(parseDay(r.date), "M/d"),
     score: r.total_score,
   }));
 
@@ -256,7 +257,7 @@ export default function PlayerDashboard() {
                 <div key={g.id} className="bg-primary/5 rounded-xl border border-primary/20 p-3">
                   <p className="text-sm font-medium text-primary">🏆 {g.goal_text}</p>
                   {g.resolved_date && (
-                    <p className="text-xs text-muted-foreground mt-0.5">Completed {format(new Date(g.resolved_date), "MMM d, yyyy")}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">Completed {format(parseDay(g.resolved_date), "MMM d, yyyy")}</p>
                   )}
                 </div>
               ))}
@@ -299,7 +300,7 @@ export default function PlayerDashboard() {
                     : null;
                   return (
                     <tr key={r.id} className={cn(i % 2 === 0 ? "bg-card" : "bg-muted/40")}>
-                      <td className="px-4 py-2.5">{format(new Date(r.date), "MMM d")}</td>
+                      <td className="px-4 py-2.5">{format(parseDay(r.date), "MMM d")}</td>
                       <td className="px-4 py-2.5 font-medium">{r.course_name}</td>
                       <td className="px-4 py-2.5">
                         <span className={cn(
@@ -335,7 +336,7 @@ export default function PlayerDashboard() {
             {journals.slice(0, 5).map((entry) => (
               <div key={entry.id} className="bg-card rounded-xl border border-border p-4">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-semibold text-primary">{format(new Date(entry.entry_date), "MMM d, yyyy")}</span>
+                  <span className="text-xs font-semibold text-primary">{format(parseDay(entry.entry_date), "MMM d, yyyy")}</span>
                 </div>
                 {entry.prompt && <p className="text-xs text-gold font-medium mb-1 italic">{entry.prompt}</p>}
                 <p className="text-sm text-muted-foreground leading-relaxed">{entry.entry_text}</p>
