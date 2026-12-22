@@ -1,0 +1,157 @@
+{
+  "name": "ImportedRound",
+  "type": "object",
+  "properties": {
+    "player_id": {
+      "type": "string",
+      "description": "App user the round belongs to"
+    },
+    "score_id": {
+      "type": "string",
+      "description": "USGA score ID"
+    },
+    "course_name": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "round_type": {
+      "type": "string",
+      "enum": [
+        "Casual",
+        "Tournament"
+      ]
+    },
+    "holes_played": {
+      "type": "number"
+    },
+    "hole_pars": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "hole_scores": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "hole_fir": {
+      "type": "array",
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "hole_gir": {
+      "type": "array",
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "hole_putts": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "total_score": {
+      "type": "number",
+      "description": "Strokes taken when every hole was posted, otherwise the adjusted gross score"
+    },
+    "total_par": {
+      "type": "number"
+    },
+    "total_putts": {
+      "type": "number"
+    },
+    "fir_count": {
+      "type": "number"
+    },
+    "fir_total": {
+      "type": "number"
+    },
+    "gir_count": {
+      "type": "number"
+    },
+    "adjusted_gross_score": {
+      "type": "number"
+    },
+    "score_type": {
+      "type": "string",
+      "description": "As displayed by USGA"
+    },
+    "tee_name": {
+      "type": "string"
+    },
+    "course_rating": {
+      "type": "number"
+    },
+    "slope_rating": {
+      "type": "number"
+    },
+    "score_differential": {
+      "type": "number"
+    },
+    "pcc": {
+      "type": "number",
+      "description": "Playing Conditions Calculation"
+    },
+    "adjustment": {
+      "type": "number",
+      "description": "Total handicap adjustment, when there is one"
+    },
+    "used_in_index": {
+      "type": "boolean",
+      "description": "Counts toward the current Handicap Index"
+    },
+    "under_review": {
+      "type": "boolean"
+    },
+    "calm_rating": {
+      "type": "number",
+      "description": "Added by the player"
+    },
+    "routine_pct": {
+      "type": "number",
+      "description": "Added by the player"
+    },
+    "reset_rating": {
+      "type": "number",
+      "description": "Added by the player"
+    },
+    "focus6_rating": {
+      "type": "number",
+      "description": "Added by the player"
+    }
+  },
+  "required": [
+    "player_id",
+    "score_id",
+    "course_name",
+    "date",
+    "round_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "data.player_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

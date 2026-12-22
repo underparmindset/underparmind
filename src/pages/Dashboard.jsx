@@ -16,6 +16,8 @@ import BadgeGrid from "@/components/gym/BadgeGrid";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { parseDay } from "@/lib/dates";
+import { useRounds } from "@/hooks/useRounds";
+import { forAverages, formatToPar, isRated, toPar } from "@/lib/usgaRounds";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -31,10 +33,7 @@ export default function Dashboard() {
     });
   }, []);
 
-  const { data: rounds = [] } = useQuery({
-    queryKey: ["rounds"],
-    queryFn: () => base44.entities.Round.list("-date", 50),
-  });
+  const { rounds } = useRounds(50);
   const { data: goals = [] } = useQuery({
     queryKey: ["goals"],
     queryFn: () => base44.entities.Goal.list("-created_date", 100),
@@ -61,17 +60,19 @@ export default function Dashboard() {
   const todayJournal = journals.find(j => j.entry_date === today);
 
   // Stats
-  const overallAvg = rounds.length ? (rounds.reduce((a, r) => a + (r.total_score || 0), 0) / rounds.length).toFixed(1) : "—";
-  const tournamentRounds = rounds.filter(r => r.round_type === "Tournament" || r.round_type === "Qualifier");
-  const practiceRounds = rounds.filter(r => r.round_type === "Practice" || r.round_type === "Casual");
+  const full = forAverages(rounds);
+  const rated = rounds.filter(isRated);
+  const overallAvg = full.length ? (full.reduce((a, r) => a + (r.total_score || 0), 0) / full.length).toFixed(1) : "—";
+  const tournamentRounds = full.filter(r => r.round_type === "Tournament" || r.round_type === "Qualifier");
+  const practiceRounds = full.filter(r => r.round_type === "Practice" || r.round_type === "Casual");
   const tournamentAvg = tournamentRounds.length ? (tournamentRounds.reduce((a, r) => a + (r.total_score || 0), 0) / tournamentRounds.length).toFixed(1) : "—";
   const practiceAvg = practiceRounds.length ? (practiceRounds.reduce((a, r) => a + (r.total_score || 0), 0) / practiceRounds.length).toFixed(1) : "—";
 
-  const girRounds = rounds.filter(r => r.gir_count != null);
+  const girRounds = full.filter(r => r.gir_count != null);
   const avgGir = girRounds.length ? (girRounds.reduce((a, r) => a + r.gir_count, 0) / girRounds.length).toFixed(1) : "—";
-  const firRounds = rounds.filter(r => r.fir_count != null);
+  const firRounds = full.filter(r => r.fir_count != null);
   const avgFir = firRounds.length ? (firRounds.reduce((a, r) => a + r.fir_count, 0) / firRounds.length).toFixed(1) : "—";
-  const puttRounds = rounds.filter(r => r.total_putts != null);
+  const puttRounds = full.filter(r => r.total_putts != null);
   const avgPutts = puttRounds.length ? (puttRounds.reduce((a, r) => a + r.total_putts, 0) / puttRounds.length).toFixed(1) : "—";
 
   const mps = calculateMPS(rounds, moduleProgress, focusReports);
@@ -84,7 +85,7 @@ export default function Dashboard() {
   const weeksCompleted = calculateWeeksCompleted(gymModules, moduleProgress);
 
   // Chart data
-  const filteredRounds = chartFilter === "All" ? rounds
+  const filteredRounds = chartFilter === "All" ? full
     : chartFilter === "Tournament" ? tournamentRounds : practiceRounds;
   const chartData = [...filteredRounds].reverse().slice(-15).map(r => ({
     date: format(parseDay(r.date), "M/d"),
@@ -92,11 +93,11 @@ export default function Dashboard() {
   }));
 
   // Mental stats bar data
-  const mentalBarData = rounds.length ? [
-    { name: "Routine %", value: Math.round(rounds.reduce((a, r) => a + (r.routine_pct || 0), 0) / rounds.length) },
-    { name: "Calm", value: Math.round(rounds.reduce((a, r) => a + (r.calm_rating || 0), 0) / rounds.length * 10) },
-    { name: "Reset", value: Math.round(rounds.reduce((a, r) => a + (r.reset_rating || 0), 0) / rounds.length * 10) },
-    { name: "Focus-6", value: Math.round(rounds.reduce((a, r) => a + (r.focus6_rating || 0), 0) / rounds.length * 10) },
+  const mentalBarData = rated.length ? [
+    { name: "Routine %", value: Math.round(rated.reduce((a, r) => a + (r.routine_pct || 0), 0) / rated.length) },
+    { name: "Calm", value: Math.round(rated.reduce((a, r) => a + (r.calm_rating || 0), 0) / rated.length * 10) },
+    { name: "Reset", value: Math.round(rated.reduce((a, r) => a + (r.reset_rating || 0), 0) / rated.length * 10) },
+    { name: "Focus-6", value: Math.round(rated.reduce((a, r) => a + (r.focus6_rating || 0), 0) / rated.length * 10) },
   ] : [];
 
   // Today's plan: the first unfinished task becomes the main button.
@@ -231,12 +232,12 @@ export default function Dashboard() {
         {/* Coach's Brain Insights */}
         <div className="space-y-3">
           <h2 className="font-display font-bold text-lg">Coach's Brain</h2>
-          {rounds.length < 3 ? (
+          {rated.length < 3 ? (
             <div className="bg-card rounded-xl border border-border p-6 flex flex-col items-center gap-3 text-center">
               <Lock className="w-8 h-8 text-foreground/25" />
-              <p className="text-sm text-muted-foreground">Log 3 rounds to unlock AI insights</p>
-              <div className="w-full bg-muted rounded-full h-2"><div className="bg-primary rounded-full h-2 transition-all" style={{ width: `${(rounds.length / 3) * 100}%` }} /></div>
-              <p className="text-xs text-muted-foreground">{rounds.length}/3 rounds</p>
+              <p className="text-sm text-muted-foreground">Log 3 rounds with a mental check-in to unlock AI insights</p>
+              <div className="w-full bg-muted rounded-full h-2"><div className="bg-primary rounded-full h-2 transition-all" style={{ width: `${(rated.length / 3) * 100}%` }} /></div>
+              <p className="text-xs text-muted-foreground">{rated.length}/3 rounds</p>
             </div>
           ) : insights.length > 0 ? (
             <div className="space-y-3">
@@ -294,7 +295,7 @@ export default function Dashboard() {
               </thead>
               <tbody>
                 {rounds.slice(0, 8).map((r, i) => {
-                  const diff = (r.total_score || 0) - (r.total_par || 72);
+                  const diff = toPar(r);
                   return (
                     <tr key={r.id} className={cn(i % 2 === 0 ? "bg-card" : "bg-muted/40")}>
                       <td className="px-4 py-2.5">{format(parseDay(r.date), "MMM d")}</td>
@@ -308,7 +309,7 @@ export default function Dashboard() {
                       <td className="text-center px-4 py-2.5 font-bold">{r.total_score}</td>
                       <td className={cn("text-center px-4 py-2.5 font-semibold",
                         diff < 0 ? "text-success" : diff > 0 ? "text-destructive" : "text-muted-foreground"
-                      )}>{diff > 0 ? `+${diff}` : diff}</td>
+                      )}>{formatToPar(diff)}</td>
                       <td className="text-center px-4 py-2.5">{r.gir_count ?? "—"}</td>
                       <td className="text-center px-4 py-2.5">{r.fir_count ?? "—"}</td>
                       <td className="text-center px-4 py-2.5">{r.total_putts ?? "—"}</td>

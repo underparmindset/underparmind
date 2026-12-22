@@ -1,0 +1,99 @@
+{
+  "name": "UsgaLink",
+  "type": "object",
+  "properties": {
+    "player_id": {
+      "type": "string",
+      "description": "App user this Handicap ID belongs to"
+    },
+    "golfer_id": {
+      "type": "string",
+      "description": "USGA Handicap ID (GHIN number)"
+    },
+    "golfer_name": {
+      "type": "string"
+    },
+    "golfer_last_name": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "sandbox",
+        "staging",
+        "production"
+      ],
+      "description": "USGA server the link was made on"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "code_sent",
+        "pending",
+        "approved",
+        "inactive"
+      ],
+      "description": "code_sent: ownership not proven yet. pending: waiting for the golfer to approve in USGA's email."
+    },
+    "verified_at": {
+      "type": "string",
+      "description": "When the player proved this Handicap ID is theirs"
+    },
+    "code_hash": {
+      "type": "string",
+      "description": "HMAC of the pending email code"
+    },
+    "code_expires": {
+      "type": "string"
+    },
+    "code_attempts": {
+      "type": "number"
+    },
+    "try_day": {
+      "type": "string",
+      "description": "Day of try_count"
+    },
+    "try_count": {
+      "type": "number",
+      "description": "Handicap ID lookups on try_day"
+    },
+    "access_requested_at": {
+      "type": "string",
+      "description": "When USGA was last asked to email the golfer"
+    },
+    "last_attempt_at": {
+      "type": "string",
+      "description": "Last sync try, including failed ones"
+    },
+    "last_sync_at": {
+      "type": "string",
+      "description": "Last successful sync"
+    }
+  },
+  "required": [
+    "player_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

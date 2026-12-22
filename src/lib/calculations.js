@@ -1,4 +1,5 @@
 import { currentDayStreak } from "@/lib/dates";
+import { isRated } from "@/lib/usgaRounds";
 
 // Mental Performance Score: blends round-based mental ratings (50%),
 // Mental Gym module completions (25%), and Win The Day streak (25%).
@@ -6,8 +7,9 @@ import { currentDayStreak } from "@/lib/dates";
 export function calculateMPS(rounds, moduleProgress = [], focusReports = []) {
   // --- Round-based mental score (0-100) ---
   let roundScore = null;
-  if (rounds && rounds.length > 0) {
-    const recent = rounds.slice(0, 5);
+  const rated = (rounds || []).filter(isRated);
+  if (rated.length > 0) {
+    const recent = rated.slice(0, 5);
     const mentalScores = recent.map(r => {
       const calm = r.calm_rating || 0;
       const reset = r.reset_rating || 0;
@@ -53,8 +55,9 @@ export function calculateFocusStreak(reports) {
 }
 
 // Generate insights from rounds
-export function generateInsights(rounds) {
-  if (!rounds || rounds.length < 3) return [];
+export function generateInsights(allRounds) {
+  const rounds = (allRounds || []).filter(isRated);
+  if (rounds.length < 3) return [];
   const insights = [];
 
   const avgReset = rounds.reduce((a, r) => a + (r.reset_rating || 0), 0) / rounds.length;
@@ -110,7 +113,7 @@ export function calculateBounceBack(rounds) {
       const nextScore = scores[i + 1];
       const nextPar = pars[i + 1];
       if (curScore == null || curPar == null || nextScore == null || nextPar == null) continue;
-      if (curScore === 0) continue; // skip unplayed holes
+      if (curScore === 0 || nextScore === 0) continue; // skip unplayed holes
 
       // Bogey or worse on current hole = bounce-back opportunity
       if (curScore > curPar) {

@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import ScorecardTable from "@/components/loground/ScorecardTable";
 import LiveSummary from "@/components/loground/LiveSummary";
-import GHINConnect from "@/components/loground/GHINConnect";
+import UsgaConnect from "@/components/loground/UsgaConnect";
 import RoundNotes, { EMPTY_NOTES } from "@/components/loground/RoundNotes";
 
 const EMPTY_HOLE = () => ({ par: 4, score: null, fir: false, gir: false, putts: null });
@@ -216,8 +216,7 @@ export default function LogRound() {
         <Save className="w-5 h-5 mr-2" />{saving ? "Saving..." : "Save Round"}
       </Button>
 
-      {/* GHIN Integration */}
-      <GHINConnect />
+      <UsgaConnect />
     </div>
   );
 }

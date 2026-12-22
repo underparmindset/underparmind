@@ -1,11 +1,15 @@
 import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { parseDay } from "@/lib/dates";
 import { ArrowLeft, Flag, MapPin, Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useRounds } from "@/hooks/useRounds";
+import { formatToPar, isRated, toPar } from "@/lib/usgaRounds";
+import AddRatings from "@/components/rounds/AddRatings";
+import UsgaRecord from "@/components/rounds/UsgaRecord";
 import ScorecardView from "@/components/rounds/ScorecardView";
 import RoundNotesView from "@/components/rounds/RoundNotesView";
 
@@ -39,10 +43,17 @@ function RatingRow({ label, value, max, suffix = "" }) {
 export default function RoundDetail() {
   const { roundId } = useParams();
 
+  const [params] = useSearchParams();
+  const imported = params.get("source") === "usga";
+
   const { data: round, isLoading } = useQuery({
     queryKey: ["round", roundId],
-    queryFn: () => base44.entities.Round.get(roundId),
+    queryFn: async () =>
+      imported
+        ? { ...(await base44.entities.ImportedRound.get(roundId)), source: "usga" }
+        : base44.entities.Round.get(roundId),
   });
+  const { rounds } = useRounds(100);
 
   const notFound = !isLoading && !round;
 
@@ -71,7 +82,8 @@ export default function RoundDetail() {
     );
   }
 
-  const diff = (round.total_score || 0) - (round.total_par || 72);
+  const diff = toPar(round);
+  const usga = imported ? round : rounds.find((r) => r.id === roundId)?.usga;
 
   return (
     <div className="space-y-6">
@@ -99,7 +111,7 @@ export default function RoundDetail() {
                 diff < 0 ? "text-success" : diff > 0 ? "text-destructive" : "text-muted-foreground"
               )}
             >
-              {diff > 0 ? `+${diff}` : diff} vs par {round.total_par}
+              {diff == null ? "Par not available" : `${formatToPar(diff)} vs par ${round.total_par}`}
             </p>
           </div>
         </div>
@@ -114,12 +126,12 @@ export default function RoundDetail() {
 
       <div className="bg-card rounded-xl border border-border p-5 space-y-4">
         <h2 className="font-display font-bold text-lg">Mental Check-In</h2>
-        <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
+        {imported && !isRated(round) ? <AddRatings roundId={roundId} /> : <div className="grid md:grid-cols-2 gap-x-8 gap-y-4">
           <RatingRow label="First-tee calm" value={round.calm_rating} max={10} suffix="/10" />
           <RatingRow label="Pre-shot routine" value={round.routine_pct} max={100} suffix="%" />
           <RatingRow label="Reset after worst hole" value={round.reset_rating} max={10} suffix="/10" />
           <RatingRow label="Focus over last 6 holes" value={round.focus6_rating} max={10} suffix="/10" />
-        </div>
+        </div>}
         {(round.regret_shot || round.well_done) && (
           <div className="grid md:grid-cols-2 gap-4 pt-2 border-t border-border">
             {round.regret_shot && (
@@ -144,6 +156,7 @@ export default function RoundDetail() {
 
       <RoundNotesView round={round} />
       <ScorecardView round={round} />
+      {usga && <UsgaRecord record={usga} />}
     </div>
   );
 }

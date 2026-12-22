@@ -8,6 +8,8 @@ function NineTable({ label, start, round }) {
   const fir = round.hole_fir || [];
   const gir = round.hole_gir || [];
 
+  const imported = round.source === "usga";
+
   const parSum = idxs.reduce((a, i) => a + (pars[i] || 0), 0);
   const scoreSum = idxs.reduce((a, i) => a + (scores[i] || 0), 0);
 
@@ -29,7 +31,7 @@ function NineTable({ label, start, round }) {
             <tr className="border-t border-border">
               <td className="text-left px-2 py-1.5 text-muted-foreground">Par</td>
               {idxs.map((i) => (
-                <td key={i} className="text-center px-1 py-1.5 text-muted-foreground">{pars[i] ?? "—"}</td>
+                <td key={i} className="text-center px-1 py-1.5 text-muted-foreground">{pars[i] || "—"}</td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">{parSum}</td>
             </tr>
@@ -64,29 +66,29 @@ function NineTable({ label, start, round }) {
                 </td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">
-                {idxs.reduce((a, i) => a + (putts[i] || 0), 0)}
+                {!putts.length && imported ? "—" : idxs.reduce((a, i) => a + (putts[i] || 0), 0)}
               </td>
             </tr>
             <tr className="border-t border-border">
               <td className="text-left px-2 py-1.5 text-muted-foreground">FIR</td>
               {idxs.map((i) => (
                 <td key={i} className="text-center px-1 py-1.5">
-                  {fir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
+                  {!fir.length && imported ? "—" : fir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
                 </td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">
-                {idxs.filter((i) => fir[i]).length}
+                {!fir.length && imported ? "—" : idxs.filter((i) => fir[i]).length}
               </td>
             </tr>
             <tr className="border-t border-border">
               <td className="text-left px-2 py-1.5 text-muted-foreground">GIR</td>
               {idxs.map((i) => (
                 <td key={i} className="text-center px-1 py-1.5">
-                  {gir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
+                  {!gir.length && imported ? "—" : gir[i] ? <span className="text-success font-bold">✓</span> : <span className="text-muted-foreground">·</span>}
                 </td>
               ))}
               <td className="text-center px-2 py-1.5 font-semibold">
-                {idxs.filter((i) => gir[i]).length}
+                {!gir.length && imported ? "—" : idxs.filter((i) => gir[i]).length}
               </td>
             </tr>
           </tbody>
@@ -98,12 +100,14 @@ function NineTable({ label, start, round }) {
 
 export default function ScorecardView({ round }) {
   if (!round.hole_scores || round.hole_scores.length === 0) return null;
+  // An imported 9-hole round has scores on one side only.
+  const show = (start) => round.source !== "usga" || round.hole_scores.slice(start, start + 9).some((s) => s > 0);
 
   return (
     <div className="bg-card rounded-xl border border-border p-5 space-y-5">
       <h2 className="font-display font-bold text-lg">Scorecard</h2>
-      <NineTable label="Front" start={0} round={round} />
-      <NineTable label="Back" start={9} round={round} />
+      {show(0) && <NineTable label="Front" start={0} round={round} />}
+      {show(9) && <NineTable label="Back" start={9} round={round} />}
     </div>
   );
 }

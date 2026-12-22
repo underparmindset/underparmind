@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useRounds } from "@/hooks/useRounds";
 import { History, Plus, Flag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,10 +11,7 @@ const FILTERS = ["All", "Tournament", "Qualifier", "Practice", "Casual"];
 export default function Rounds() {
   const [filter, setFilter] = useState("All");
 
-  const { data: rounds = [], isLoading } = useQuery({
-    queryKey: ["rounds"],
-    queryFn: () => base44.entities.Round.list("-date", 100),
-  });
+  const { rounds, isLoading } = useRounds(100);
 
   const visible = filter === "All" ? rounds : rounds.filter((r) => r.round_type === filter);
 
